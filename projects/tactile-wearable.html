@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neuromorphic Tactile Restoration Wearable | Pranava Karthekeyan Ponvinayagan</title>
-<meta name="description" content="Neuromorphic Tactile Restoration Wearable: closed-loop EEG/EMG acquisition and TENS stimulation hardware, Neuroloops Lab at Georgia Tech.">
+<title>Closed-Loop Tactile Feedback Wearable | Pranava Karthekeyan Ponvinayagan</title>
+<meta name="description" content="Closed-Loop Tactile Feedback Wearable: closed-loop EEG/EMG acquisition and TENS stimulation hardware, Neuroloops Lab at Georgia Tech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -33,9 +33,9 @@
 <section>
   <div class="wrap prose">
     <span class="eyebrow">Neuroloops Lab &middot; Georgia Tech</span>
-    <h1>Neuromorphic Tactile Restoration Wearable</h1>
+    <h1>Closed-Loop Tactile Feedback Wearable</h1>
     <p class="meta">Undergraduate Researcher &middot; Sept. 2026 to present &middot; Hardware design and embedded firmware</p>
-    <p class="lead">A closed-loop hybrid BCI wearable that restores the sense of touch by recording EEG and EMG, decoding them with a spiking neural network, and modulating electrical stimulation of the skin to evoke tactile sensation.</p>
+    <p class="lead">A wearable that records EEG/EMG and delivers stimulation from the same system. I designed the hardware end to end: 8-channel ADS1299 acquisition modules on 4-layer flex PCBs and an isolated ~90V stimulator, with a lab-developed spiking neural network driving the stimulation.</p>
 
     <h2>The Problem</h2>
     <p>People who lose feeling in their hands from nerve injury or amputation lose the feedback they rely on to grip, hold, and handle objects. Electrical stimulation of the skin's mechanoreceptors can activate peripheral nerves and create a sense of touch, but most stimulators deliver fixed patterns and have no way of responding to what the body is doing. The goal of this project is a wearable that closes that loop: it reads the user's neural and muscle activity and adjusts stimulation in real time.</p>
@@ -48,9 +48,10 @@
     <p>The system is split into modules so each piece can be designed, tested, and swapped independently:</p>
     <ul>
       <li><b>Modular flex design:</b> 4-layer flex PCBs with stiffened component islands so the system can sit on the forearm, connected by custom flex FPC interconnects.</li>
-      <li><b>Acquisition:</b> interchangeable 8-channel ADS1299 modules, each 65 &times; 38 mm, configurable for EEG or EMG. Two modules run off a shared clock for 16 synchronized channels.</li>
-      <li><b>Stimulation:</b> a galvanically isolated, ~90V biphasic TENS stimulator built from a boost converter and an H-bridge, with a hardware shoot-through interlock and current limiting.</li>
-      <li><b>Safety in hardware:</b> a fault latch cuts stimulation on overcurrent, out-of-range electrode impedance, over-temperature, or supply brownout, and stimulation-triggered analog switches disconnect the EEG/EMG front ends during each pulse. Both work independently of firmware.</li>
+      <li><b>Acquisition:</b> interchangeable 8-channel ADS1299 modules, each 65 &times; 38 mm, configurable for EEG or EMG. Two modules run off a shared clock for 16 synchronized channels. A bipolar &plusmn;2.5V analog rail (charge pump + 2 low-noise LDOs) powers the front ends.</li>
+      <li><b>Stimulation:</b> a galvanically isolated, ~90V biphasic TENS stimulator built from a boost converter and an H-bridge, with a hardware shoot-through interlock and current limiting. 12-bit voltage and current sensing monitors the output live, and all 9 MCU-to-stimulator signals (SPI, I2C, control) are galvanically isolated.</li>
+      <li><b>Safety in hardware:</b> a fault latch cuts stimulation on overcurrent, out-of-range electrode impedance, over-temperature, or supply brownout, and stimulation-triggered analog switches (4 ADG1212s covering 16 inputs) disconnect the EEG/EMG front ends during each pulse. Both work independently of firmware.</li>
+      <li><b>Designed for bring-up:</b> 35+ test points on power rails, control lines, and sense nodes, plus full fab packages (schematics, Gerbers, BOMs).</li>
       <li><b>Firmware (in development):</b> synchronized 16-channel acquisition and real-time signal processing, isolated SPI/I2C control of the stimulation hub, electrode impedance calculated from live current and voltage sensing, impedance-adaptive biphasic waveforms, and fault monitoring and recovery.</li>
     </ul>
     <p>Right now, the SNN runs separately from the wearable, and its stimulation paradigms are loaded into the firmware manually. The experiment platform communicates with the firmware to run and control each session.</p>
