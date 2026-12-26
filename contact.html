@@ -7,14 +7,16 @@
 <meta name="description" content="Contact information.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -28,26 +30,27 @@
     </nav>
   </div>
 </header>
-<main>
-
-<section>
-  <div class="wrap prose">
-    <span class="eyebrow">Contact</span>
-    <h1>Get in touch</h1>
-    <p class="lead"><b>Pranava Karthekeyan Ponvinayagan</b><br>Electrical Engineering &middot; Georgia Institute of Technology</p>
-    <p>I'm looking for hardware engineering internships. Feel free to reach out about opportunities, my work, or anything hardware.</p>
-    <ul>
-      <li><b>Email:</b> <a href="mailto:pponvinayagan3@gatech.edu">pponvinayagan3@gatech.edu</a></li>
-      <li><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">linkedin.com/in/pranava-ponvinayagan</a></li>
-      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30" target="_blank" rel="noopener">github.com/PranavaKP30</a></li>
-    </ul>
+<main class="wrap">
+<div class="sheet">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<h1>Get in touch</h1>
+<p class="lead">I'm looking for hardware engineering internships. Feel free to reach out about opportunities, my work, or anything hardware.</p>
   </div>
-</section>
-
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>Contact</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>6 of 6</div></div>
+</div>
+<div class="page">
+  <a class="big" href="mailto:pponvinayagan3@gatech.edu">pponvinayagan3@gatech.edu</a>
+  <div class="chan">
+    <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener"><span>LinkedIn</span><em>linkedin.com/in/pranava-ponvinayagan</em></a>
+    <a href="https://github.com/PranavaKP30" target="_blank" rel="noopener"><span>GitHub</span><em>github.com/PranavaKP30</em></a>
+    <a href="resume.html"><span>Resume</span><em>View or download the PDF</em></a>
+  </div>
+</div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -55,5 +58,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>

@@ -7,14 +7,16 @@
 <meta name="description" content="ECE 1100 Discovery Project: single-channel EMG acquisition module.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -28,79 +30,55 @@
     </nav>
   </div>
 </header>
-<main>
-
-<section>
-  <div class="wrap prose">
-    <span class="eyebrow">Personal Project &middot; ECE 1100 Discovery Project</span>
-    <h1>Single-Channel EMG Acquisition Module</h1>
-    <p class="meta">Personal project &middot; Fall 2026 &middot; Analog front end, PCB design</p>
-    <p class="lead">I designed and assembled a compact, single-channel board that picks up muscle signals from surface electrodes and conditions them through a multi-stage analog front end (protection, stimulation blanking, amplification and filtering) into a clean 0&ndash;3.3 V signal for a microcontroller's ADC.</p>
-
-    <h3>At a glance</h3>
-    <ul>
-      <li><b>Role:</b> Personal project, ECE 1100 Discovery Project (Fall 2026)</li>
-      <li><b>Tools:</b> Altium Designer</li>
-      <li><b>Key parts:</b> LM324 op-amps, ADG1211 analog switch, MCP41HV51 digital potentiometer, ICL7660 charge pump, BAT54S Schottky diodes</li>
-      <li><b>Specs:</b> one bipolar channel, about 23&ndash;480 Hz passband, 60 Hz notch, total gain about &times;1,170&ndash;1,290 (adjustable), 0&ndash;3.3 V output</li>
-      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30/emg-pcb" target="_blank" rel="noopener">github.com/PranavaKP30/emg-pcb</a></li>
-      <li><b>Status:</b> designed and assembled; not bench-tested</li>
-    </ul>
-
-    <figure><div class="frame"><img src="../assets/emg-3d.png" alt="3D render of the EMG acquisition module" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>3D render of the board in Altium.</figcaption></figure>
-
-    <h2>The Problem</h2>
-    <p>When a muscle contracts, it produces an electrical signal you can measure on the skin, but that signal is only a few millivolts at most and sits under noise from power lines, movement, and nearby electronics. Lab EMG systems handle this well, but they're expensive and tied to a desk. I wanted to find out what it takes to build a small board that captures a clean muscle signal, and to use it as a hands-on way to learn analog front-end design.</p>
-
-    <h2>My Approach</h2>
-    <ul>
-      <li><b>Protect first.</b> Limit current and clamp the inputs before anything else, since everything downstream runs on &plusmn;5 V.</li>
-      <li><b>Buffer, then amplify the difference.</b> Buffering stops uneven electrode and skin impedance from skewing the inputs, and a differential stage rejects noise common to both electrodes.</li>
-      <li><b>Filter in stages, with the adjustable gain in the middle.</b> High-pass and notch first, then the tunable gain, then the low-pass, so noise is removed before most of the amplification.</li>
-      <li><b>Fit the output to the ADC.</b> A level shifter moves the &plusmn;5 V signal into the microcontroller's 0&ndash;3.3 V range.</li>
-    </ul>
-
-    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 285" role="img" aria-label="EMG module signal path" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="20" width="130" height="62" rx="8"/><text x="85.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Electrodes</text><text class="small" x="85.0" y="63.0" text-anchor="middle">3.5 mm jack</text><line class="line" x1="150" y1="51" x2="167" y2="51" marker-end="url(#ahe)"/><rect class="box" x="167" y="20" width="130" height="62" rx="8"/><text x="232.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Protection</text><text class="small" x="232.0" y="63.0" text-anchor="middle">10 kΩ + BAT54S</text><line class="line" x1="297" y1="51" x2="314" y2="51" marker-end="url(#ahe)"/><rect class="box" x="314" y="20" width="130" height="62" rx="8"/><text x="379.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Blanking</text><text class="small" x="379.0" y="63.0" text-anchor="middle">ADG1211 switch</text><line class="line" x1="444" y1="51" x2="461" y2="51" marker-end="url(#ahe)"/><rect class="box" x="461" y="20" width="130" height="62" rx="8"/><text x="526.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Buffers</text><text class="small" x="526.0" y="63.0" text-anchor="middle">×1, two followers</text><line class="line" x1="591" y1="51" x2="608" y2="51" marker-end="url(#ahe)"/><rect class="hl" x="608" y="20" width="130" height="62" rx="8"/><text x="673.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Diff amp</text><text class="small" x="673.0" y="63.0" text-anchor="middle">×10</text><path class="line" d="M673 82 L673 102 L85 102 L85 120" marker-end="url(#ahe)"/><rect class="hl" x="20" y="120" width="130" height="62" rx="8"/><text x="85.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">High-pass</text><text class="small" x="85.0" y="163.0" text-anchor="middle">~23 Hz, ×1.56</text><line class="line" x1="150" y1="151" x2="167" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="167" y="120" width="130" height="62" rx="8"/><text x="232.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">60 Hz notch</text><text class="small" x="232.0" y="163.0" text-anchor="middle">passive twin-T</text><line class="line" x1="297" y1="151" x2="314" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="314" y="120" width="130" height="62" rx="8"/><text x="379.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Tunable gain</text><text class="small" x="379.0" y="163.0" text-anchor="middle">×48–53, SPI</text><line class="line" x1="444" y1="151" x2="461" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="461" y="120" width="130" height="62" rx="8"/><text x="526.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Low-pass</text><text class="small" x="526.0" y="163.0" text-anchor="middle">~480 Hz, ×1.56</text><line class="line" x1="591" y1="151" x2="608" y2="151" marker-end="url(#ahe)"/><rect class="box" x="608" y="120" width="130" height="62" rx="8"/><text x="673.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Level shifter</text><text class="small" x="673.0" y="163.0" text-anchor="middle">to 0–3.3 V</text><line class="line" x1="673" y1="182" x2="673" y2="215" marker-end="url(#ahe)"/><rect class="box" x="608" y="215" width="130" height="56" rx="8"/><text x="673.0" y="237.0" text-anchor="middle" font-size="14" font-weight="600">MCU ADC</text><text class="small" x="673.0" y="255.0" text-anchor="middle">via header</text><text class="small" x="20" y="250">Total gain about ×1,170–1,290, set by the digital potentiometer.</text><text class="small" x="20" y="268">An ICL7660 charge pump makes the −5 V rail from +5 V.</text></svg></div><figcaption>Signal path from the electrodes to the ADC, with the gain and cutoff of each stage.</figcaption></figure>
-
-    <h2>What I Built</h2>
-
-    <h3>1. Signal chain</h3>
-    <ol>
-      <li><b>Connector:</b> the electrodes plug into a 3.5 mm audio jack for one bipolar channel: tip for the negative input, ring for the positive input, and sleeve for the body reference.</li>
-      <li><b>Series resistors:</b> all three inputs go through 10 k&Omega; resistors to limit current.</li>
-      <li><b>Protection clamps:</b> BAT54S Schottky diodes clamp each line to the +5 V and &minus;5 V rails, so a spike from stimulation transients or ESD gets drained into the rails instead of reaching parts that can only handle &plusmn;5 V.</li>
-      <li><b>Stimulation blanking:</b> an ADG1211 analog switch (3 of its 4 channels used) sits in the signal path. Its control line is pulled low, so it passes the signal by default. Pulling the line high disconnects the electrodes during a TENS pulse so the artifact doesn't saturate the amplifier. It has 100 nF decoupling caps right next to it.</li>
-      <li><b>Buffers:</b> two unity-gain op-amp followers, one per input, each with a 10 M&Omega; pull-down. They turn the high, uneven impedance of the electrodes and skin into a low-impedance source, so both inputs reach the next stage evenly. The reference line goes to ground.</li>
-      <li><b>Differential amplifier:</b> 10 k&Omega; input resistors with 100 k&Omega; feedback and a matching 100 k&Omega;/10 k&Omega; divider on the positive side, giving a gain of 10 on the difference between the two inputs.</li>
-      <li><b>High-pass filter:</b> a Sallen-Key stage with two 470 nF capacitors and 15 k&Omega; resistors, for a cutoff near 23 Hz that removes motion artifacts and DC offset. Its 10 k&Omega;/18 k&Omega; feedback gives a gain of about 1.56.</li>
-      <li><b>60 Hz notch:</b> a passive twin-T filter (26.7 k&Omega;, 26.7 k&Omega; and 13.3 k&Omega; with 100 nF, 100 nF and 200 nF) centered near 60 Hz to remove power-line noise.</li>
-      <li><b>Tunable gain:</b> a non-inverting stage with 1 k&Omega; to ground and 47 k&Omega; plus an MCP41HV51 digital potentiometer in feedback, so the gain can be set from about 48 to 53 over SPI for different muscles. The digipot runs on &plusmn;5 V for the analog side and 3.3 V for the digital side, with its SPI lines brought out to a header.</li>
-      <li><b>Low-pass filter:</b> a Sallen-Key stage with 1 k&Omega; resistors and 330 nF capacitors, for a cutoff near 480 Hz, the top of the EMG band. Gain is again about 1.56.</li>
-      <li><b>Level shifter:</b> a 30 k&Omega; series resistor with a 20 k&Omega; pull-up to 3.3 V and a 56 k&Omega; pull-down to ground maps the &plusmn;5 V signal to about 0&ndash;3.3 V, centered near 1.6 V.</li>
-      <li><b>MCU header:</b> brings out power, the blanking control line and the conditioned signal.</li>
-      <li><b>Power:</b> an ICL7660 charge pump inverts +5 V to make the &minus;5 V rail for the analog switch and all the op-amps.</li>
-    </ol>
-
-    <figure><div class="frame"><img src="../assets/emg-schematic-altium.png" alt="Altium schematic of the EMG acquisition module" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>Full schematic in Altium.</figcaption></figure>
-
-    <h3>2. Layout</h3>
-    <p>On the PCB, I kept the analog section away from the digital and power circuitry, used solid ground pours to keep noise down, and placed decoupling capacitors right next to each IC. The unused op-amp sections are tied off as followers so they don't oscillate.</p>
-
-    <figure><div class="frame"><img src="../assets/emg-layout-2d.png" alt="PCB layout of the EMG acquisition module in Altium" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>PCB layout in Altium (top layer red, bottom layer blue).</figcaption></figure>
-
-    <h2>Outcome</h2>
-    <p>The board is designed and assembled. It hasn't been bench-tested yet.</p>
-    <p>It's a single-channel version of the 16-channel EEG/EMG acquisition modules I designed at the Neuroloops Lab, and working through each stage here, especially input protection, stimulation blanking, and keeping analog and digital separate, gave me a much better understanding of the choices that went into that larger system.</p>
-
-    <h2>What I Learned</h2>
-    <p>How much layout matters. Trace routing, ground return paths, and where the decoupling caps go can decide whether you see a clean muscle signal or a screen full of 60 Hz noise. Designing each stage myself also showed me why the order matters: protection before anything else, buffering before the differential stage, and filtering before most of the gain.</p>
+<main class="wrap">
+<div class="sheet">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<p class="org">Personal project, ECE 1100 Discovery Project, fall 2026</p>
+<h1>Single-channel EMG acquisition module</h1>
+<p class="lead">A compact board that picks up muscle signals from surface electrodes and conditions them through protection, stimulation blanking, amplification and filtering into a clean 0&ndash;3.3 V signal for a microcontroller's ADC.</p>
   </div>
-</section>
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>EMG module</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>3.3</div></div>
+</div>
+<div class="page prose">
+<dl class="spec"><dt>Role</dt><dd>Personal project, ECE 1100 Discovery Project (fall 2026)</dd><dt>Tools</dt><dd>Altium Designer</dd><dt>Key parts</dt><dd class="mono">LM324, ADG1211, MCP41HV51, ICL7660, BAT54S</dd><dt>Specs</dt><dd>One bipolar channel, about 23&ndash;480 Hz passband, 60 Hz notch, total gain about &times;1,170&ndash;1,290 (adjustable), 0&ndash;3.3 V output</dd><dt>GitHub</dt><dd><a href="https://github.com/PranavaKP30/emg-pcb" target="_blank" rel="noopener">github.com/PranavaKP30/emg-pcb</a></dd><dt>Status</dt><dd>Designed and assembled; not bench-tested</dd></dl>
 
+<figure><div class="frame light"><img src="../assets/emg-3d.png" alt="3D render of the EMG acquisition module" loading="lazy"></div><figcaption>3D render of the board in Altium.</figcaption></figure>
+<h2>The problem</h2>
+<p>A contracting muscle produces a signal of a few millivolts at most, buried under noise from power lines, movement and nearby electronics. Lab EMG systems handle this, but they're expensive and tied to a desk. I wanted to learn analog front-end design by building a small board that captures a clean muscle signal.</p>
+
+<h2>My approach</h2>
+<ul>
+  <li><b>Protect first.</b> Limit current and clamp the inputs before anything else, since everything downstream runs on &plusmn;5 V.</li>
+  <li><b>Buffer, then amplify the difference.</b> Buffers even out electrode and skin impedance, and a differential stage rejects noise common to both electrodes.</li>
+  <li><b>Filter before most of the gain.</b> High-pass and notch first, then the adjustable gain, then the low-pass.</li>
+  <li><b>Fit the output to the ADC.</b> A level shifter moves the &plusmn;5 V signal into 0&ndash;3.3 V.</li>
+</ul>
+<figure><div class="frame"><svg class="diagram" viewBox="0 0 760 285" role="img" aria-label="EMG module signal path" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="20" width="130" height="62" rx="8"/><text x="85.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Electrodes</text><text class="small" x="85.0" y="63.0" text-anchor="middle">3.5 mm jack</text><line class="line" x1="150" y1="51" x2="167" y2="51" marker-end="url(#ahe)"/><rect class="box" x="167" y="20" width="130" height="62" rx="8"/><text x="232.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Protection</text><text class="small" x="232.0" y="63.0" text-anchor="middle">10 kΩ + BAT54S</text><line class="line" x1="297" y1="51" x2="314" y2="51" marker-end="url(#ahe)"/><rect class="box" x="314" y="20" width="130" height="62" rx="8"/><text x="379.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Blanking</text><text class="small" x="379.0" y="63.0" text-anchor="middle">ADG1211 switch</text><line class="line" x1="444" y1="51" x2="461" y2="51" marker-end="url(#ahe)"/><rect class="box" x="461" y="20" width="130" height="62" rx="8"/><text x="526.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Buffers</text><text class="small" x="526.0" y="63.0" text-anchor="middle">×1, two followers</text><line class="line" x1="591" y1="51" x2="608" y2="51" marker-end="url(#ahe)"/><rect class="hl" x="608" y="20" width="130" height="62" rx="8"/><text x="673.0" y="45.0" text-anchor="middle" font-size="14" font-weight="600">Diff amp</text><text class="small" x="673.0" y="63.0" text-anchor="middle">×10</text><path class="line" d="M673 82 L673 102 L85 102 L85 120" marker-end="url(#ahe)"/><rect class="hl" x="20" y="120" width="130" height="62" rx="8"/><text x="85.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">High-pass</text><text class="small" x="85.0" y="163.0" text-anchor="middle">~23 Hz, ×1.56</text><line class="line" x1="150" y1="151" x2="167" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="167" y="120" width="130" height="62" rx="8"/><text x="232.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">60 Hz notch</text><text class="small" x="232.0" y="163.0" text-anchor="middle">passive twin-T</text><line class="line" x1="297" y1="151" x2="314" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="314" y="120" width="130" height="62" rx="8"/><text x="379.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Tunable gain</text><text class="small" x="379.0" y="163.0" text-anchor="middle">×48–53, SPI</text><line class="line" x1="444" y1="151" x2="461" y2="151" marker-end="url(#ahe)"/><rect class="hl" x="461" y="120" width="130" height="62" rx="8"/><text x="526.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Low-pass</text><text class="small" x="526.0" y="163.0" text-anchor="middle">~480 Hz, ×1.56</text><line class="line" x1="591" y1="151" x2="608" y2="151" marker-end="url(#ahe)"/><rect class="box" x="608" y="120" width="130" height="62" rx="8"/><text x="673.0" y="145.0" text-anchor="middle" font-size="14" font-weight="600">Level shifter</text><text class="small" x="673.0" y="163.0" text-anchor="middle">to 0–3.3 V</text><line class="line" x1="673" y1="182" x2="673" y2="215" marker-end="url(#ahe)"/><rect class="box" x="608" y="215" width="130" height="56" rx="8"/><text x="673.0" y="237.0" text-anchor="middle" font-size="14" font-weight="600">MCU ADC</text><text class="small" x="673.0" y="255.0" text-anchor="middle">via header</text><text class="small" x="20" y="250">Total gain about ×1,170–1,290, set by the digital potentiometer.</text><text class="small" x="20" y="268">An ICL7660 charge pump makes the −5 V rail from +5 V.</text></svg></div><figcaption>Signal path from the electrodes to the ADC, with the gain and cutoff of each stage.</figcaption></figure>
+
+<h2>What I built</h2>
+<h3>Signal chain</h3>
+<div class="table-scroll"><table class="stages"><thead><tr><th>Stage</th><th>Values</th><th>Purpose</th></tr></thead><tbody><tr><th>Input</th><td>3.5 mm jack: tip &minus;, ring +, sleeve reference</td><td>One bipolar channel</td></tr><tr><th>Protection</th><td>10 k&Omega; series resistors, BAT54S clamps to &plusmn;5 V</td><td>Drains spikes and ESD into the rails</td></tr><tr><th>Blanking</th><td>ADG1211 switch, passes by default</td><td>Disconnects the electrodes during a TENS pulse</td></tr><tr><th>Buffers</th><td>Unity-gain followers, 10 M&Omega; pull-downs</td><td>Turns high, uneven electrode impedance into a low-impedance source</td></tr><tr><th>Differential amp</th><td>10 k&Omega; / 100 k&Omega;, gain 10</td><td>Rejects noise common to both inputs</td></tr><tr><th>High-pass</th><td>Sallen-Key, 470 nF, 15 k&Omega;, ~23 Hz, gain 1.56</td><td>Removes motion artifacts and DC offset</td></tr><tr><th>Notch</th><td>Twin-T, 26.7/26.7/13.3 k&Omega;, 100/100/200 nF</td><td>Removes 60 Hz power-line noise</td></tr><tr><th>Tunable gain</th><td>1 k&Omega;, 47 k&Omega; + MCP41HV51 digipot, ~48&ndash;53</td><td>Set over SPI for different muscles</td></tr><tr><th>Low-pass</th><td>Sallen-Key, 1 k&Omega;, 330 nF, ~480 Hz, gain 1.56</td><td>Top of the EMG band</td></tr><tr><th>Level shift</th><td>30 k&Omega; series, 20 k&Omega; to 3.3 V, 56 k&Omega; to ground</td><td>Maps &plusmn;5 V to 0&ndash;3.3 V, centered near 1.6 V</td></tr></tbody></table></div>
+<p>An ICL7660 charge pump makes the &minus;5 V rail, and an MCU header brings out power, the blanking control line and the conditioned signal.</p>
+<figure><div class="frame light"><img src="../assets/emg-schematic-altium.png" alt="Altium schematic of the EMG acquisition module" loading="lazy"></div><figcaption>Full schematic in Altium.</figcaption></figure>
+
+<h3>Layout</h3>
+<p>I kept the analog section away from the digital and power circuitry, used solid ground pours, and placed decoupling capacitors right next to each IC. Unused op-amp sections are tied off as followers so they don't oscillate.</p>
+<figure><div class="frame light"><img src="../assets/emg-layout-2d.png" alt="PCB layout of the EMG acquisition module in Altium" loading="lazy"></div><figcaption>PCB layout in Altium (top layer red, bottom layer blue).</figcaption></figure>
+
+<h2>Outcome</h2>
+<p>The board is designed and assembled. It hasn't been bench-tested yet.</p>
+<p>It's a single-channel version of the 16-channel acquisition modules I designed at the Neuroloops Lab, and working through each stage here, especially protection, blanking and analog/digital separation, helped me understand the choices behind that larger system.</p>
+
+<h2>What I learned</h2>
+<p>Layout matters as much as the schematic. Routing, ground return paths and decoupling placement can decide whether you see a clean muscle signal or a screen full of 60 Hz noise. Stage order matters too: protection first, buffering before the differential stage, and filtering before most of the gain.</p>
+
+<nav class="pager" aria-label="More projects"><a href="tactile-wearable.html"><span>Previous project</span>Tactile restoration wearable</a><a class="next" href="closed-loop-platform.html"><span>Next project</span>EEG-modulated neurostimulation platform for force tracking</a></nav>
+</div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -108,5 +86,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>

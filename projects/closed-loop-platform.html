@@ -7,14 +7,16 @@
 <meta name="description" content="EEG-Modulated Neurostimulation Platform for Force Tracking at Northeastern's Movement Neuroscience Lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -28,92 +30,62 @@
     </nav>
   </div>
 </header>
-<main>
-
-<section>
-  <div class="wrap prose">
-    <span class="eyebrow">Movement Neuroscience Lab &middot; Northeastern University</span>
-    <h1>EEG-Modulated Neurostimulation Platform for Force Tracking</h1>
-    <p class="meta">Visiting Researcher &middot; June to August 2026 &middot; Real-time C++, closed-loop control, signal processing</p>
-    <p class="lead">I designed and built a real-time platform that runs brain stimulation, a visuomotor force-tracking task and live EEG analysis on one synchronized timeline, and adjusts stimulation in closed loop from the participant's own brain activity. Researchers design and run new experiments from one GUI without writing code.</p>
-
-    <h3>At a glance</h3>
-    <ul>
-      <li><b>Role:</b> Visiting Researcher, Movement Neuroscience Lab (June&ndash;August 2026)</li>
-      <li><b>Tools:</b> C++, RTXI, Xenomai real-time Linux, FFTW, Lab Streaming Layer, Qt; Python and PyQt5 for the control GUI</li>
-      <li><b>Hardware:</b> Brain Products actiCHamp EEG (32 channels), 6-axis force sensor, tES, temporal interference (TI) and TMS stimulators</li>
-      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30/stim-task-eeg" target="_blank" rel="noopener">github.com/PranavaKP30/stim-task-eeg</a></li>
-      <li><b>Status:</b> complete; used across the lab, and contributed to a federal grant application</li>
-    </ul>
-
-    <figure><div class="frame"><img src="../assets/closed-loop-setup.jpeg" alt="The platform running in the lab, with the experiment controller and the subject-facing force-tracking display" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>The platform running in the lab: the experiment controller with live waveform preview (left) and the subject-facing force-tracking display (right).</figcaption></figure>
-
-    <figure><div class="frame" style="text-align:center"><video src="../assets/force-tracking-demo.mp4" poster="../assets/force-tracking-demo.jpg" controls muted playsinline preload="metadata" style="max-height:640px;max-width:100%;border-radius:6px"></video></div><figcaption>A force-tracking task running on the subject display: the white line is the target and the red line is the live force.</figcaption></figure>
-
-    <h2>The Problem</h2>
-    <p>Brain activity changes from moment to moment, but most stimulation experiments run with fixed settings. The lab's existing setup could only run one type of force task paired with one kind of stimulation, amplitude had to be adjusted by hand, and every new experiment meant an engineer writing new code from scratch.</p>
-    <p><b>The goal:</b> one platform that combines stimulation, a behavioral task and live EEG, adjusts stimulation automatically and safely, and lets researchers set up new experiments on their own.</p>
-
-    <h2>My Approach</h2>
-    <ul>
-      <li><b>One real-time module per job,</b> each in its own repo, that a setup script clones and builds.</li>
-      <li><b>One GUI controls everything.</b> Each module listens on its own local socket, and the GUI sends it JSON settings, so researchers never touch RTXI directly.</li>
-      <li><b>Safety in the control loop.</b> Closed-loop amplitude is bounded, rate-limited, and falls back to a fixed amplitude whenever its inputs aren't trustworthy.</li>
-    </ul>
-
-    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 335" role="img" aria-label="Platform architecture overview" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="hl" x="20" y="20" width="718" height="48" rx="8"/><text x="379" y="40" text-anchor="middle" font-size="14" font-weight="600">Python launcher + GUI</text><text class="small" x="379" y="57" text-anchor="middle">sends JSON settings to each module over local sockets</text><line class="line" x1="85.0" y1="68" x2="85.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="232.0" y1="68" x2="232.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="379.0" y1="68" x2="379.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="526.0" y1="68" x2="526.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="673.0" y1="68" x2="673.0" y2="110" marker-end="url(#ahp)"/><rect class="box" x="20" y="110" width="130" height="62" rx="8"/><text x="85.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">EEG collector</text><text class="small" x="85.0" y="153.0" text-anchor="middle">32 EEG + 8 aux, LSL</text><rect class="hl" x="167" y="110" width="130" height="62" rx="8"/><text x="232.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">EEG processor</text><text class="small" x="232.0" y="153.0" text-anchor="middle">filters, band power</text><rect class="hl" x="314" y="110" width="130" height="62" rx="8"/><text x="379.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Task + stim gen</text><text class="small" x="379.0" y="153.0" text-anchor="middle">5 stim outputs</text><rect class="box" x="461" y="110" width="130" height="62" rx="8"/><text x="526.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Visualizer</text><text class="small" x="526.0" y="153.0" text-anchor="middle">subject display</text><rect class="box" x="608" y="110" width="130" height="62" rx="8"/><text x="673.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Force sensor</text><text class="small" x="673.0" y="153.0" text-anchor="middle">6 inputs to Fz</text><line class="line" x1="150" y1="141" x2="167" y2="141" marker-end="url(#ahp)"/><line class="line" x1="297" y1="141" x2="314" y2="141" marker-end="url(#ahp)"/><line class="line" x1="444" y1="141" x2="461" y2="141" marker-end="url(#ahp)"/><line class="line" x1="608" y1="141" x2="591" y2="141" marker-end="url(#ahp)"/><rect class="box" x="20" y="240" width="130" height="56" rx="8"/><text x="85.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">actiCHamp EEG</text><text class="small" x="85.0" y="280.0" text-anchor="middle">32 channels</text><line class="line" x1="85.0" y1="240" x2="85.0" y2="172" marker-end="url(#ahp)"/><rect class="box" x="314" y="240" width="130" height="56" rx="8"/><text x="379.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Stimulators</text><text class="small" x="379.0" y="280.0" text-anchor="middle">tES, TI, TMS</text><line class="line" x1="379.0" y1="172" x2="379.0" y2="240" marker-end="url(#ahp)"/><rect class="box" x="461" y="240" width="130" height="56" rx="8"/><text x="526.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Subject monitor</text><text class="small" x="526.0" y="280.0" text-anchor="middle">target + live force</text><line class="line" x1="526.0" y1="172" x2="526.0" y2="240" marker-end="url(#ahp)"/><rect class="box" x="608" y="240" width="130" height="56" rx="8"/><text x="673.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Force transducer</text><text class="small" x="673.0" y="280.0" text-anchor="middle">6 channels</text><line class="line" x1="673.0" y1="240" x2="673.0" y2="172" marker-end="url(#ahp)"/><text class="small" x="20" y="325" text-anchor="start">Real-time C++ modules run on RTXI (Xenomai Linux). Arrows between modules show the main signal flow.</text></svg></div><figcaption>Platform architecture: the GUI configures five real-time modules, which connect to the EEG amplifier, force sensor, stimulators and subject display.</figcaption></figure>
-
-    <h2>What I Built</h2>
-
-    <h3>1. Real-time modules</h3>
-    <ul>
-      <li><b>EEG collector:</b> streams 32 EEG and 8 auxiliary channels from the actiCHamp over LSL into the real-time loop, without blocking it. Stream lookup runs on a separate thread.</li>
-      <li><b>EEG processor:</b> a real-time pipeline:
-        <ol>
-          <li>Selected channels are re-referenced to the common average.</li>
-          <li>TMS artifacts are removed by interpolating across a short window after each pulse.</li>
-          <li>Notch filters remove the tACS and TI carrier frequencies (and their harmonics that fall in the band).</li>
-          <li>The channels are averaged, then band-pass filtered (8&ndash;12 Hz by default, three cascaded biquad sections).</li>
-          <li>Every quarter window, the signal is detrended and Hann-windowed, and an FFT gives the band power and the individual alpha peak frequency, refined with parabolic interpolation.</li>
-          <li>The first part of the session sets each participant's baseline band power (mean and standard deviation).</li>
-        </ol>
-      </li>
-      <li><b>Force sensor:</b> converts the sensor's 6 inputs into vertical force.</li>
-      <li><b>Task and stimulation generator:</b>
-        <ul>
-          <li><i>Task:</i> every trial is set separately (waveform shape, frequency, amplitude, offset, ramps and phase lengths), from a per-trial table in the GUI.</li>
-          <li><i>Stimulation:</i> five outputs. tES supports tACS, AM-tACS, FM-tACS and tDCS. The two TI channels can sweep in opposite directions so their frequencies never cross. There's also a sum-of-two-waves channel and TMS triggers timed to each trial.</li>
-        </ul>
-      </li>
-      <li><b>Visualizer:</b> the subject-facing display, showing the target and the participant's live force. It's scaled by viewing distance and visual angle so the display is the same size for every participant.</li>
-    </ul>
-
-    <h3>2. Closed-loop control</h3>
-    <ol>
-      <li>Live band power is turned into a z-score against the participant's baseline.</li>
-      <li>The z-score sets stimulation amplitude through a linear (clamped) or sigmoid gain, applied to tACS and both TI channels.</li>
-      <li>A slew-rate limit stops the amplitude from crossing its full range in less than a second.</li>
-      <li>Until calibration is done, or if the inputs aren't valid, the output stays at the fixed baseline amplitude.</li>
-    </ol>
-
-    <h3>3. Launcher and GUI</h3>
-    <ul>
-      <li><b>Launcher:</b> one command builds RTXI's workspace, starts RTXI with real-time priority, waits for all five modules to come up, then opens the GUI. Closing the GUI shuts everything down.</li>
-      <li><b>GUI:</b> per-trial parameter tables, a live waveform preview with a playhead, saved presets, and a Connections tab for routing signals between modules.</li>
-    </ul>
-
-    <h2>Outcome</h2>
-    <p>The platform replaced manual amplitude adjustment with automatic, safety-bounded closed-loop control, and turned a long, multi-step setup into a single reproducible workflow that anyone in the lab can run. Because tasks and stimulation are fully configurable, researchers can now build new experiments without an engineer, including paradigms that weren't possible before, like a subject tracing the exact stimulation waveform being delivered to their own brain in real time. The platform is used lab-wide and contributed to a federal grant application.</p>
-
-    <h2>What I Learned</h2>
-    <p>How much timing matters. Every module has to stay synchronized on one timeline, and when the output is stimulation delivered to a person, a late or wrong value is a safety issue, not just a bug.</p>
+<main class="wrap">
+<div class="sheet">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<p class="org">Movement Neuroscience Lab, Northeastern, June to August 2026</p>
+<h1>EEG-modulated neurostimulation platform for force tracking</h1>
+<p class="lead">A real-time platform that runs brain stimulation, a visuomotor force-tracking task and live EEG analysis on one synchronized timeline, and adjusts stimulation in closed loop from the participant's own brain activity. Researchers design and run new experiments from one GUI without writing code.</p>
   </div>
-</section>
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>Closed-loop platform</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>3.4</div></div>
+</div>
+<div class="page prose">
+<dl class="spec"><dt>Role</dt><dd>Visiting Researcher, June to August 2026</dd><dt>Tools</dt><dd>C++, RTXI, Xenomai real-time Linux, FFTW, Lab Streaming Layer, Qt; Python and PyQt5 for the control GUI</dd><dt>Hardware</dt><dd>Brain Products actiCHamp EEG (32 channels), 6-axis force sensor, tES, temporal interference (TI) and TMS stimulators</dd><dt>GitHub</dt><dd><a href="https://github.com/PranavaKP30/stim-task-eeg" target="_blank" rel="noopener">github.com/PranavaKP30/stim-task-eeg</a></dd><dt>Status</dt><dd>Complete; used across the lab, and contributed to a federal grant application</dd></dl>
 
+<div class="gallery tall">
+  <figure><div class="frame light"><img src="../assets/closed-loop-setup.jpeg" alt="The platform running in the lab, with the experiment controller and the subject-facing force-tracking display" loading="lazy"></div><figcaption>The platform running in the lab: the experiment controller with live waveform preview (left) and the subject-facing force-tracking display (right).</figcaption></figure><figure><div class="frame" style="text-align:center"><video src="../assets/force-tracking-demo.mp4" poster="../assets/force-tracking-demo.jpg" controls muted playsinline preload="metadata" style="max-height:640px;max-width:100%;border-radius:6px"></video></div><figcaption>A force-tracking task running on the subject display: the white line is the target and the red line is the live force.</figcaption></figure>
+</div>
+<h2>The problem</h2>
+<p>Brain activity changes from moment to moment, but most stimulation experiments run with fixed settings. The lab's setup could only pair one type of force task with one kind of stimulation, amplitude had to be adjusted by hand, and every new experiment meant an engineer writing new code.</p>
+<p><b>The goal:</b> one platform that combines stimulation, a behavioral task and live EEG, adjusts stimulation automatically and safely, and lets researchers set up new experiments on their own.</p>
+
+<h2>My approach</h2>
+<ul>
+  <li><b>One real-time module per job,</b> each in its own repo, cloned and built by a setup script.</li>
+  <li><b>One GUI controls everything.</b> Each module listens on a local socket for JSON settings, so researchers never touch RTXI directly.</li>
+  <li><b>Safety in the control loop.</b> Closed-loop amplitude is bounded, rate-limited, and falls back to a fixed amplitude whenever its inputs aren't trustworthy.</li>
+</ul>
+<figure><div class="frame"><svg class="diagram" viewBox="0 0 760 335" role="img" aria-label="Platform architecture overview" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="hl" x="20" y="20" width="718" height="48" rx="8"/><text x="379" y="40" text-anchor="middle" font-size="14" font-weight="600">Python launcher + GUI</text><text class="small" x="379" y="57" text-anchor="middle">sends JSON settings to each module over local sockets</text><line class="line" x1="85.0" y1="68" x2="85.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="232.0" y1="68" x2="232.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="379.0" y1="68" x2="379.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="526.0" y1="68" x2="526.0" y2="110" marker-end="url(#ahp)"/><line class="line" x1="673.0" y1="68" x2="673.0" y2="110" marker-end="url(#ahp)"/><rect class="box" x="20" y="110" width="130" height="62" rx="8"/><text x="85.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">EEG collector</text><text class="small" x="85.0" y="153.0" text-anchor="middle">32 EEG + 8 aux, LSL</text><rect class="hl" x="167" y="110" width="130" height="62" rx="8"/><text x="232.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">EEG processor</text><text class="small" x="232.0" y="153.0" text-anchor="middle">filters, band power</text><rect class="hl" x="314" y="110" width="130" height="62" rx="8"/><text x="379.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Task + stim gen</text><text class="small" x="379.0" y="153.0" text-anchor="middle">5 stim outputs</text><rect class="box" x="461" y="110" width="130" height="62" rx="8"/><text x="526.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Visualizer</text><text class="small" x="526.0" y="153.0" text-anchor="middle">subject display</text><rect class="box" x="608" y="110" width="130" height="62" rx="8"/><text x="673.0" y="135.0" text-anchor="middle" font-size="14" font-weight="600">Force sensor</text><text class="small" x="673.0" y="153.0" text-anchor="middle">6 inputs to Fz</text><line class="line" x1="150" y1="141" x2="167" y2="141" marker-end="url(#ahp)"/><line class="line" x1="297" y1="141" x2="314" y2="141" marker-end="url(#ahp)"/><line class="line" x1="444" y1="141" x2="461" y2="141" marker-end="url(#ahp)"/><line class="line" x1="608" y1="141" x2="591" y2="141" marker-end="url(#ahp)"/><rect class="box" x="20" y="240" width="130" height="56" rx="8"/><text x="85.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">actiCHamp EEG</text><text class="small" x="85.0" y="280.0" text-anchor="middle">32 channels</text><line class="line" x1="85.0" y1="240" x2="85.0" y2="172" marker-end="url(#ahp)"/><rect class="box" x="314" y="240" width="130" height="56" rx="8"/><text x="379.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Stimulators</text><text class="small" x="379.0" y="280.0" text-anchor="middle">tES, TI, TMS</text><line class="line" x1="379.0" y1="172" x2="379.0" y2="240" marker-end="url(#ahp)"/><rect class="box" x="461" y="240" width="130" height="56" rx="8"/><text x="526.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Subject monitor</text><text class="small" x="526.0" y="280.0" text-anchor="middle">target + live force</text><line class="line" x1="526.0" y1="172" x2="526.0" y2="240" marker-end="url(#ahp)"/><rect class="box" x="608" y="240" width="130" height="56" rx="8"/><text x="673.0" y="262.0" text-anchor="middle" font-size="14" font-weight="600">Force transducer</text><text class="small" x="673.0" y="280.0" text-anchor="middle">6 channels</text><line class="line" x1="673.0" y1="240" x2="673.0" y2="172" marker-end="url(#ahp)"/><text class="small" x="20" y="325" text-anchor="start">Real-time C++ modules run on RTXI (Xenomai Linux). Arrows between modules show the main signal flow.</text></svg></div><figcaption>Platform architecture: the GUI configures five real-time modules, which connect to the EEG amplifier, force sensor, stimulators and subject display.</figcaption></figure>
+
+<h2>What I built</h2>
+<h3>Real-time modules</h3>
+<ul>
+  <li><b>EEG collector:</b> streams 32 EEG and 8 auxiliary channels from the actiCHamp over LSL, with stream lookup on its own thread so the loop never blocks.</li>
+  <li><b>EEG processor:</b> common-average reference, TMS artifact interpolation, notch filters for the tACS and TI carriers, an 8&ndash;12 Hz band-pass, then a Hann-windowed FFT every quarter window for band power and the individual alpha peak. The start of each session sets the participant's baseline.</li>
+  <li><b>Force sensor:</b> converts the sensor's 6 inputs into vertical force.</li>
+  <li><b>Task and stimulation generator:</b> per-trial task waveforms from a table in the GUI, and five stimulation outputs: tES (tACS, AM-tACS, FM-tACS, tDCS), two TI channels that sweep in opposite directions so they never cross, a sum-of-two-waves channel, and TMS triggers.</li>
+  <li><b>Visualizer:</b> the subject display, scaled by viewing distance so the target is the same size for every participant.</li>
+</ul>
+
+<h3>Closed-loop control</h3>
+<p>Live band power becomes a z-score against the participant's baseline, which sets tACS and TI amplitude through a clamped linear or sigmoid gain. A slew-rate limit stops amplitude crossing its full range in under a second, and until calibration finishes, or if inputs aren't valid, output stays at the fixed baseline.</p>
+
+<h3>Launcher and GUI</h3>
+<p>One command builds and starts RTXI with real-time priority, waits for all five modules, and opens the GUI; closing the GUI shuts everything down. The GUI has per-trial tables, a live waveform preview, saved presets and a tab for routing signals between modules.</p>
+
+<h2>Outcome</h2>
+<p>The platform replaced manual amplitude adjustment with safety-bounded closed-loop control, and turned a long setup into one reproducible workflow anyone in the lab can run. Researchers now build experiments without an engineer, including ones that weren't possible before, like a participant tracing the exact stimulation waveform being delivered to them in real time. It's used lab-wide and contributed to a federal grant application.</p>
+
+<h2>What I learned</h2>
+<p>How much timing matters. Every module has to stay on one timeline, and when the output is stimulation delivered to a person, a late or wrong value is a safety issue, not just a bug.</p>
+
+<nav class="pager" aria-label="More projects"><a href="emg-module.html"><span>Previous project</span>Single-channel EMG acquisition module</a><a class="next" href="loopit.html"><span>Next project</span>LOOP-IT closed-loop stimulation interface</a></nav>
+</div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -121,5 +93,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>

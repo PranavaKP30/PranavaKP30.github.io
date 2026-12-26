@@ -7,14 +7,16 @@
 <meta name="description" content="Electrical Engineering course plan at Georgia Tech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -28,31 +30,33 @@
     </nav>
   </div>
 </header>
-<main>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Coursework</span>
-    <h1>My course plan</h1>
-    <p class="lead">I'm doing the B.S. in EE with two threads, <span class="t2tag">Circuit Technology</span> and <span class="t1tag">Signal and Information Processing</span>. Transfer credit covered my calculus, physics, chemistry, intro computing, and most gen eds, so I could start ECE classes right away and finish in about two and a half years.</p>
-    <div class="callout">
-      <p><b>Why these threads:</b> they line up with where I'm headed, FPGA and digital IC design. Circuit Technology covers analog electronics, VLSI, and digital and analog ICs. Signal and Information Processing covers signals, DSP, embedded systems, and computer architecture, which is the processing side of the hardware I build.</p>
-      <p style="margin:0"><b>Timeline:</b> I'm on track to graduate in December 2028. If I do a co-op this spring, everything moves back one semester.</p>
-    </div>
-    <div class="sems">
-<div class="sem"><span class="yr">Year 1</span><h3>Fall 2026</h3><ul><li class=""><b>ECE 1100</b> ECE Discovery Practicum</li><li class=""><b>ECE 2020</b> Digital System Design</li><li class=""><b>MATH 1554</b> Linear Algebra</li><li class=""><b>ENGL 1102</b> English Composition II</li><li class=""><b>PHIL 3127</b> Sci, Tech &amp; Human Values</li><li class=""><b>APPH 1040</b> Sci Foundation of Health</li></ul></div>
-<div class="sem"><span class="yr">Year 1</span><h3>Spring 2027</h3><ul><li class=""><b>ECE 2040</b> Circuit Analysis</li><li class=""><b>ECE 2031</b> Digital Design Lab</li><li class=""><b>ECE 2026</b> Intro to Signal Processing</li><li class=""><b>ECE 2035</b> Programming for HW/SW Systems</li><li class=""><b>MATH 2552</b> Differential Equations</li><li class=""><b>INTA 1200</b> American Government</li></ul></div>
-<div class="sem"><span class="yr">Year 2</span><h3>Fall 2027</h3><ul><li class=""><b>ECE 3040</b> Microelectronic Circuits</li><li class=""><b>ECE 3043</b> Circuits and Electronics Lab</li><li class="t1"><b>ECE 3084</b> Signals and Systems</li><li class="t1"><b>ECE 3058</b> Architecture, Systems, Concurrency &amp; Energy</li><li class=""><b>MATH 2551</b> Multivariable Calculus</li><li class=""><b>ECE 3005</b> ECE Prof/Tech Comm</li></ul></div>
-<div class="sem"><span class="yr">Year 2</span><h3>Spring 2028</h3><ul><li class="t2"><b>ECE 3400</b> Analog Electronics</li><li class="t2"><b>ECE 3150</b> VLSI &amp; Advanced Digital Design</li><li class="t1"><b>ECE 4180</b> Embedded Systems Design</li><li class=""><b>ECE 3025</b> Electromagnetics</li><li class=""><b>ECE 3077</b> Prob/Stats for ECE</li><li class=""><b>ECE 4013</b> Culminating Design I</li></ul></div>
-<div class="sem"><span class="yr">Year 3</span><h3>Fall 2028</h3><ul><li class="t2"><b>ECE 4420</b> Digital Integrated Circuits</li><li class="t2"><b>ECE 4430</b> Analog Integrated Circuits</li><li class="t1"><b>ECE 4270</b> Fund. of Digital Signal Processing</li><li class=""><b>ECE 4014</b> Culminating Design II</li></ul></div>
-    </div>
+<main class="wrap">
+<div class="sheet">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<h1>Course plan</h1>
+<p class="lead">I'm doing the B.S. in Electrical Engineering with two threads, Circuit Technology and Signal and Information Processing. Transfer credit covered my calculus, physics, chemistry, intro computing and most gen eds, so I could start ECE classes right away and finish in about two and a half years.</p>
+<div class="legend"><span class="ct">Circuit Technology</span><span class="sip">Signal and Information Processing</span></div>
   </div>
-</section>
-
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>Coursework</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>4 of 6</div></div>
+</div>
+<div class="page">
+  <div class="sems">
+<div class="sem"><h3>Fall 2026</h3><p class="yr">Year 1</p><ul><li><b>ECE 1100</b> ECE Discovery Practicum</li><li><b>ECE 2020</b> Digital System Design</li><li><b>MATH 1554</b> Linear Algebra</li><li><b>ENGL 1102</b> English Composition II</li><li><b>PHIL 3127</b> Sci, Tech &amp; Human Values</li><li><b>APPH 1040</b> Sci Foundation of Health</li></ul></div>
+<div class="sem"><h3>Spring 2027</h3><p class="yr">Year 1</p><ul><li><b>ECE 2040</b> Circuit Analysis</li><li><b>ECE 2031</b> Digital Design Lab</li><li><b>ECE 2026</b> Intro to Signal Processing</li><li><b>ECE 2035</b> Programming for HW/SW Systems</li><li><b>MATH 2552</b> Differential Equations</li><li><b>INTA 1200</b> American Government</li></ul></div>
+<div class="sem"><h3>Fall 2027</h3><p class="yr">Year 2</p><ul><li><b>ECE 3040</b> Microelectronic Circuits</li><li><b>ECE 3043</b> Circuits and Electronics Lab</li><li class="t1"><b>ECE 3084</b> Signals and Systems</li><li class="t1"><b>ECE 3058</b> Architecture, Systems, Concurrency &amp; Energy</li><li><b>MATH 2551</b> Multivariable Calculus</li><li><b>ECE 3005</b> ECE Prof/Tech Comm</li></ul></div>
+<div class="sem"><h3>Spring 2028</h3><p class="yr">Year 2</p><ul><li class="t2"><b>ECE 3400</b> Analog Electronics</li><li class="t2"><b>ECE 3150</b> VLSI &amp; Advanced Digital Design</li><li class="t1"><b>ECE 4180</b> Embedded Systems Design</li><li><b>ECE 3025</b> Electromagnetics</li><li><b>ECE 3077</b> Prob/Stats for ECE</li><li><b>ECE 4013</b> Culminating Design I</li></ul></div>
+<div class="sem"><h3>Fall 2028</h3><p class="yr">Year 3</p><ul><li class="t2"><b>ECE 4420</b> Digital Integrated Circuits</li><li class="t2"><b>ECE 4430</b> Analog Integrated Circuits</li><li class="t1"><b>ECE 4270</b> Fund. of Digital Signal Processing</li><li><b>ECE 4014</b> Culminating Design II</li></ul></div>
+  </div>
+  <div class="callout">
+    <p><b>Why these threads:</b> they line up with where I'm headed, FPGA and digital IC design. Circuit Technology covers analog electronics, VLSI, and digital and analog ICs. Signal and Information Processing covers signals, DSP, embedded systems and computer architecture, the processing side of the hardware I build.</p>
+    <p><b>Timeline:</b> I'm on track to graduate in December 2028. If I do a co-op this spring, everything moves back one semester.</p>
+  </div>
+</div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -60,5 +64,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>

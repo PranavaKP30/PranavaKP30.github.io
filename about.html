@@ -7,14 +7,16 @@
 <meta name="description" content="About Pranava Karthekeyan Ponvinayagan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -28,41 +30,33 @@
     </nav>
   </div>
 </header>
-<main>
-
-<section>
-  <div class="wrap prose">
-    <span class="eyebrow">About me</span>
-    <h1>Hi, I'm Pranav.</h1>
-    <p class="lead">I'm an Electrical Engineering student at Georgia Tech, concentrating in Circuit Technology and Signal and Information Processing. I'm from the Greater Boston area and expect to graduate in December 2028.</p>
-
-    <p>What drew me to EE is that you can work at every level, from code all the way down to transistors. Firmware runs on a microcontroller, that microcontroller sits on a PCB, and the chip itself is analog and digital circuits built out of transistors. I started out on boards and firmware, and found that the part I enjoy most is designing how the hardware should work: the architecture and the logic. That's pulled me toward digital design: RTL in Verilog, FPGAs, and eventually digital IC design.</p>
+<main class="wrap">
+<div class="sheet">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<h1>Hi, I'm Pranav.</h1>
+<p class="lead">I'm an Electrical Engineering student at Georgia Tech, concentrating in Circuit Technology and Signal and Information Processing. I'm from the Greater Boston area and expect to graduate in December 2028.</p>
+  </div>
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>About</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>2 of 6</div></div>
+</div>
+<div class="page prose">
+<p>What drew me to EE is that you can work at every level, from code all the way down to transistors. Firmware runs on a microcontroller, that microcontroller sits on a PCB, and the chip itself is analog and digital circuits built out of transistors. I started out on boards and firmware, and found that the part I enjoy most is designing how the hardware should work: the architecture and the logic. That's pulled me toward digital design: RTL in Verilog, FPGAs, and eventually digital IC design.</p>
 
     <p>Most of my experience so far has been in research. I'm the hardware engineer on a wearable system at Georgia Tech's Neuroloops Lab, where I designed the EEG/EMG acquisition and stimulation boards. At Northeastern's Movement Neuroscience Lab, I built real-time firmware and device drivers for human experiments. Because these systems are used on real people, I've learned to think about safety and reliability while I'm designing, instead of after.</p>
 
-    <figure><div class="frame"><img src="assets/lab-photo.jpeg" alt="Pranav at his workstation in the Movement Neuroscience Lab" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>At Northeastern's Movement Neuroscience Lab, with the closed-loop neurostimulation platform running.</figcaption></figure>
+    <figure><div class="frame"><img src="assets/lab-photo.jpeg" alt="Pranav at his workstation in the Movement Neuroscience Lab" loading="lazy"></div><figcaption>At Northeastern's Movement Neuroscience Lab, with the closed-loop neurostimulation platform running.</figcaption></figure>
 
     <p>Lately I've been going deeper into digital hardware. I designed a single-cycle RISC-V (RV32I) CPU from scratch in Verilog and verified it in simulation, from unit tests on each module up to running a compiled C program on it. Next, I'm working on an FPGA-based neuromorphic processor at Neuroloops that uses EEG/EMG signals in a closed loop. Long term, I want to work in FPGA and digital IC design.</p>
-
-    <h2>Skills</h2>
-    <ul>
-      <li><b>Digital design:</b> Verilog, RTL design, RISC-V, computer architecture, simulation and verification (Icarus Verilog, Verilator, GTKWave)</li>
-      <li><b>Hardware design:</b> schematics, PCB and flex PCB layout, analog front ends, power electronics</li>
-      <li><b>Embedded and software:</b> C, C++, Python, ESP32, real-time Linux, SPI/I2C/UART</li>
-      <li><b>Lab and test:</b> oscilloscopes, multimeters, debugging, hardware validation</li>
-      <li><b>Systems:</b> biosignal acquisition, closed-loop control, real-time systems</li>
-    </ul>
-
-    <h2>Outside of engineering</h2>
+<h2>Skills</h2>
+<div class="skills-list"><div><b>Digital design</b><span>Verilog, RTL design, RISC-V, computer architecture, simulation and verification (Icarus Verilog, Verilator, GTKWave)</span></div><div><b>Hardware design</b><span>Schematics, PCB and flex PCB layout, analog front ends, power electronics</span></div><div><b>Embedded and software</b><span>C, C++, Python, ESP32, real-time Linux, SPI/I2C/UART</span></div><div><b>Lab and test</b><span>Oscilloscopes, multimeters, debugging, hardware validation</span></div><div><b>Systems</b><span>Biosignal acquisition, closed-loop control, real-time systems</span></div></div>
+<h2>Outside of engineering</h2>
     <p>I tutor on Schoolhouse.world, a free online peer-tutoring platform, where I'm in the top 5% of tutors globally. I've led over 100 sessions and mentored 150 other tutors. Teaching is the best way I've found to make sure I actually understand something.</p>
     <p>Outside of that, I go rock climbing with friends whenever I can, and I'm a big Formula 1 fan.</p>
-  </div>
-</section>
-
+</div>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -70,5 +64,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>

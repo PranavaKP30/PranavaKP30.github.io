@@ -8,7 +8,8 @@
 <meta name="description" content="Pranava Karthekeyan Ponvinayagan: EE at Georgia Tech designing PCBs, analog/digital electronics, and embedded systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -30,8 +31,9 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <a class="brand" href="index.html">Pranava Karthekeyan Ponvinayagan</a>
     <nav class="main" aria-label="Main">
+      <button class="theme" type="button" hidden>Dark</button>
       <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
       <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
       <ul>
@@ -45,53 +47,99 @@
     </nav>
   </div>
 </header>
-<main>
+<main class="wrap">
+<div class="sheet hero">
+  <div class="ticks top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks bot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="ticks l" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="ticks r" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="inner">
+<div>
+  <h1>Designing hardware from digital logic to neural interfaces.</h1>
+  <p class="lead">I'm Pranav, an EE student and Undergraduate Researcher at Georgia Tech. I've designed EEG/EMG acquisition and stimulation boards and built real-time systems used in live neuroscience experiments. Now I'm moving toward digital design: I built a single-cycle RISC-V CPU in Verilog, and next I'm designing an FPGA-based neuromorphic processor.</p>
+  <div class="btns">
+    <a class="btn primary" href="projects.html">See my work</a>
+    <a class="btn" href="assets/Pranava_Ponvinayagan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+  </div>
+</div>
+<figure class="photo"><img src="assets/headshot.jpeg" alt="Headshot of Pranava Karthekeyan Ponvinayagan"></figure>
+  </div>
+  <div class="tblock" aria-hidden="true"><div class="wide">Pranava K. Ponvinayagan</div><div><b>Title</b>Portfolio</div><div><b>Rev</b>Dec 2026</div><div><b>Sheet</b>1 of 6</div></div>
+</div>
 
-<section class="hero">
-  <div class="wrap grid">
+<section class="block" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience and education</h2>
+  <div class="exp">
     <div>
-      <span class="eyebrow">Electrical Engineering &middot; Georgia Tech</span>
-      <h1>Designing hardware from digital logic to neural interfaces.</h1>
-      <p class="lead">I'm Pranav, an EE student and Undergraduate Researcher at Georgia Tech. I've designed EEG/EMG acquisition and stimulation boards and built real-time systems used in live neuroscience experiments. Now I'm moving toward digital design: I built a single-cycle RISC-V CPU in Verilog, and next I'm designing an FPGA-based neuromorphic processor.</p>
-      <div class="btns">
-        <a class="btn" href="projects.html">See my work</a>
-        <a class="btn ghost" href="assets/Pranava_Ponvinayagan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-      </div>
+      <div class="plate"><img src="assets/logo-gt.png" alt="Georgia Tech logo"></div>
+      <p class="kind">Education</p>
+      <h3>Georgia Institute of Technology</h3>
+      <p>B.S. in Electrical Engineering, Circuit Technology and Signal and Information Processing threads</p>
+      <p class="dt">Expected December 2028</p>
     </div>
-    <div class="photo"><img src="assets/headshot.jpeg" alt="Headshot of Pranava Karthekeyan Ponvinayagan" onerror="this.style.display='none'"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <span class="eyebrow">At a glance</span>
-    <h2>What I work on</h2>
-    <div class="stats">
-      <div class="stat"><b>Digital design</b><span>RTL design in Verilog, computer architecture, and FPGAs, working toward neuromorphic hardware.</span></div>
-      <div class="stat"><b>Wearable hardware</b><span>Designed the full hardware for a tactile restoration wearable, from EEG/EMG acquisition to stimulation.</span></div>
-      <div class="stat"><b>Real-time systems</b><span>Built real-time C++ systems that tie together EEG, EMG, force sensors, TMS, and stimulators for live experiments.</span></div>
-      <div class="stat"><b>Where I work</b><span>Undergraduate Researcher at Georgia Tech's Neuroloops Lab; previously a visiting researcher at Northeastern's Movement Neuroscience Lab.</span></div>
+    <div>
+      <div class="plate"><img src="assets/logo-neuroloops.png" alt="Neuroloops Lab logo"></div>
+      <p class="kind">Research</p>
+      <h3>Neuroloops Lab, Georgia Tech</h3>
+      <p>Undergraduate Researcher: hardware for a tactile restoration wearable, and next an FPGA neuromorphic processor</p>
+      <p class="dt">September 2026 to present</p>
+    </div>
+    <div>
+      <div class="plate"><img src="assets/logo-mnl.png" alt="Movement Neuroscience Laboratory logo"></div>
+      <p class="kind">Research</p>
+      <h3>Movement Neuroscience Lab, Northeastern</h3>
+      <p>Research Intern, then Visiting Researcher: real-time systems for TMS, EEG and stimulation experiments</p>
+      <p class="dt">April to August 2026</p>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <span class="eyebrow">Featured</span>
-    <h2>Selected work</h2>
-    <div class="cards work-grid">
-<article class="card" data-cat="digital"><a class="thumb" href="projects/riscv-cpu.html" aria-label="Single-Cycle RISC-V CPU (RV32I)"><svg class="diagram cover" viewBox="0 0 640 360" role="img" aria-label="Simplified datapath of the RV32I CPU" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="color:var(--muted)"><defs><marker id="rvc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box" x="40" y="70" width="90" height="56" rx="8"/><text x="85.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">PC</text><line class="line" x1="130" y1="98" x2="170" y2="98" marker-end="url(#rvc)"/><rect class="box" x="170" y="70" width="130" height="56" rx="8"/><text x="235.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">Instr mem</text><line class="line" x1="300" y1="98" x2="340" y2="98" marker-end="url(#rvc)"/><rect class="hl" x="340" y="70" width="130" height="56" rx="8"/><text x="405.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">Decoder</text><line class="line" x1="405" y1="126" x2="405" y2="160" marker-end="url(#rvc)"/><rect class="box" x="40" y="200" width="130" height="56" rx="8"/><text x="105.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">Reg file</text><line class="line" x1="170" y1="228" x2="230" y2="228" marker-end="url(#rvc)"/><rect class="hl" x="230" y="190" width="110" height="76" rx="8"/><text x="285.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">ALU</text><line class="line" x1="340" y1="228" x2="390" y2="228" marker-end="url(#rvc)"/><rect class="box" x="390" y="200" width="130" height="56" rx="8"/><text x="455.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">Data mem</text><line class="line" x1="520" y1="228" x2="560" y2="228" marker-end="url(#rvc)"/><rect class="box" x="560" y="200" width="60" height="56" rx="8"/><text x="590.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">WB</text><path class="line" d="M590 256 L590 300 L105 300 L105 256" marker-end="url(#rvc)"/><line class="line" x1="235" y1="126" x2="235" y2="190" marker-end="url(#rvc)"/><path class="line" d="M85 126 L85 200" marker-end="url(#rvc)"/><path class="line" d="M470 98 L600 98 L600 40 L85 40 L85 70" marker-end="url(#rvc)"/><text class="small" x="20" y="340" font-size="13">RV32I · single-cycle · Verilog</text></svg></a><div class="body"><span class="kicker">Digital Design</span><h3><a href="projects/riscv-cpu.html">Single-Cycle RISC-V CPU (RV32I)</a></h3><p class="cmeta">Personal Project &middot; Dec. 2026 <span class="badge ongoing">Ongoing</span></p><p>A single-cycle RV32I CPU designed from scratch in Verilog, running all 37 user-level instructions. Verified with module testbenches, a self-checking full-instruction test, and compiled C.</p><ul class="tags"><li>Verilog</li><li>RTL Design</li><li>RV32I</li><li>Verification</li></ul><div class="links"><a class="more" href="projects/riscv-cpu.html">Learn more &rarr;</a><a class="gh" href="https://github.com/PranavaKP30/riscv-fpga" target="_blank" rel="noopener">GitHub</a></div></div></article>
-<article class="card" data-cat="hardware"><a class="thumb" href="projects/tactile-wearable.html" aria-label="Tactile Restoration Wearable"><img src="assets/cover-neuroloops.jpg" alt="3D renders of the ExG acquisition module and the stimulation hub" loading="lazy"></a><div class="body"><span class="kicker">Hardware / PCB Design</span><h3><a href="projects/tactile-wearable.html">Tactile Restoration Wearable</a></h3><p class="cmeta">Neuroloops Lab &middot; Georgia Tech &middot; Sept. 2026&ndash;present <span class="badge ongoing">Ongoing</span></p><p>Modular wearable to restore the sense of touch: 8-channel ADS1299 ExG modules and an isolated ~90 V stimulator hub with hardware fault latching, with an FPGA neuromorphic processor planned.</p><ul class="tags"><li>Mixed-Signal PCB</li><li>Flex PCB</li><li>Isolated HV Stimulation</li><li>Altium</li></ul><div class="links"><a class="more" href="projects/tactile-wearable.html">Learn more &rarr;</a><a class="gh" href="https://github.com/PranavaKP30/tactile-substitution" target="_blank" rel="noopener">GitHub</a></div></div></article>
-<article class="card" data-cat="realtime"><a class="thumb" href="projects/closed-loop-platform.html" aria-label="EEG-Modulated Neurostimulation Platform"><img src="assets/cover-closed-loop.jpg" alt="The closed-loop platform running in the lab" loading="lazy"></a><div class="body"><span class="kicker">Real-Time Systems</span><h3><a href="projects/closed-loop-platform.html">EEG-Modulated Neurostimulation Platform</a></h3><p class="cmeta">Movement Neuroscience Lab &middot; Northeastern &middot; June&ndash;Aug. 2026 <span class="badge done">Complete</span></p><p>Real-time platform pairing stimulation, a force-tracking task and live EEG. Five C++ modules with EEG-driven closed-loop amplitude control, plus a GUI for building experiments without code.</p><ul class="tags"><li>Real-Time C++</li><li>RTXI</li><li>Closed-Loop Control</li><li>EEG Processing</li><li>PyQt5</li></ul><div class="links"><a class="more" href="projects/closed-loop-platform.html">Learn more &rarr;</a><a class="gh" href="https://github.com/PranavaKP30/stim-task-eeg" target="_blank" rel="noopener">GitHub</a></div></div></article>
-    </div>
-    <p class="see-all"><a class="more" href="projects.html">See all work &rarr;</a></p>
+<section class="block" aria-labelledby="areas-h">
+  <h2 id="areas-h">What I work on</h2>
+  <div class="areas">
+    <div><div class="pic"><img src="assets/focus-digital.png" alt="Part of the RISC-V CPU datapath" loading="lazy"></div><h3>Digital design</h3><p>RTL design in Verilog, computer architecture, and FPGAs, working toward neuromorphic hardware.</p></div>
+    <div><div class="pic"><img src="assets/focus-hardware.jpg" alt="PCB layout of the ExG acquisition module" loading="lazy"></div><h3>Wearable hardware</h3><p>Designed the full hardware for a tactile restoration wearable, from EEG/EMG acquisition to stimulation.</p></div>
+    <div><div class="pic"><img src="assets/focus-realtime.jpg" alt="Force-tracking task running on the subject display" loading="lazy"></div><h3>Real-time systems</h3><p>Built real-time C++ systems that tie together EEG, EMG, force sensors, TMS, and stimulators for live experiments.</p></div>
   </div>
 </section>
 
+<section class="block" aria-labelledby="sel-h">
+  <h2 id="sel-h">Selected work</h2>
+  <div class="proj">
+<article class="row" data-cat="digital">
+  <a class="img" href="projects/riscv-cpu.html" tabindex="-1" aria-hidden="true"><svg class="diagram" viewBox="0 0 640 360" role="img" aria-label="Simplified datapath of the RV32I CPU" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style="color:var(--muted)"><defs><marker id="rvc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box" x="40" y="70" width="90" height="56" rx="8"/><text x="85.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">PC</text><line class="line" x1="130" y1="98" x2="170" y2="98" marker-end="url(#rvc)"/><rect class="box" x="170" y="70" width="130" height="56" rx="8"/><text x="235.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">Instr mem</text><line class="line" x1="300" y1="98" x2="340" y2="98" marker-end="url(#rvc)"/><rect class="hl" x="340" y="70" width="130" height="56" rx="8"/><text x="405.0" y="104.0" text-anchor="middle" font-size="17" font-weight="600">Decoder</text><line class="line" x1="405" y1="126" x2="405" y2="160" marker-end="url(#rvc)"/><rect class="box" x="40" y="200" width="130" height="56" rx="8"/><text x="105.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">Reg file</text><line class="line" x1="170" y1="228" x2="230" y2="228" marker-end="url(#rvc)"/><rect class="hl" x="230" y="190" width="110" height="76" rx="8"/><text x="285.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">ALU</text><line class="line" x1="340" y1="228" x2="390" y2="228" marker-end="url(#rvc)"/><rect class="box" x="390" y="200" width="130" height="56" rx="8"/><text x="455.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">Data mem</text><line class="line" x1="520" y1="228" x2="560" y2="228" marker-end="url(#rvc)"/><rect class="box" x="560" y="200" width="60" height="56" rx="8"/><text x="590.0" y="234.0" text-anchor="middle" font-size="17" font-weight="600">WB</text><path class="line" d="M590 256 L590 300 L105 300 L105 256" marker-end="url(#rvc)"/><line class="line" x1="235" y1="126" x2="235" y2="190" marker-end="url(#rvc)"/><path class="line" d="M85 126 L85 200" marker-end="url(#rvc)"/><path class="line" d="M470 98 L600 98 L600 40 L85 40 L85 70" marker-end="url(#rvc)"/><text class="small" x="20" y="340" font-size="13">RV32I · single-cycle · Verilog</text></svg></a>
+  <div>
+    <h3><a href="projects/riscv-cpu.html">Single-cycle RISC-V CPU (RV32I)</a></h3>
+    <p class="org">Personal project, December 2026 <span class="status">Ongoing</span></p>
+    <p class="d">A single-cycle RV32I CPU designed from scratch in Verilog, running all 37 user-level instructions. Verified with module testbenches, a self-checking full-instruction test, and compiled C.</p>
+    <p class="skills">Verilog, RTL design, RV32I, verification</p>
+    <p class="links"><a href="projects/riscv-cpu.html">Read the write-up</a><a href="https://github.com/PranavaKP30/riscv-fpga" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</article>
+<article class="row" data-cat="hardware">
+  <a class="img" href="projects/tactile-wearable.html" tabindex="-1" aria-hidden="true"><img src="assets/cover-neuroloops.jpg" alt="3D renders of the ExG acquisition module and the stimulation hub" loading="lazy"></a>
+  <div>
+    <h3><a href="projects/tactile-wearable.html">Tactile restoration wearable</a></h3>
+    <p class="org">Neuroloops Lab, Georgia Tech, September 2026 to present <span class="status">Ongoing</span></p>
+    <p class="d">Modular wearable to restore the sense of touch: 8-channel ADS1299 ExG modules and an isolated ~90 V stimulator hub with hardware fault latching, with an FPGA neuromorphic processor planned.</p>
+    <p class="skills">Mixed-signal PCB, flex PCB, isolated HV stimulation, Altium</p>
+    <p class="links"><a href="projects/tactile-wearable.html">Read the write-up</a><a href="https://github.com/PranavaKP30/tactile-substitution" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</article>
+<article class="row" data-cat="realtime">
+  <a class="img" href="projects/closed-loop-platform.html" tabindex="-1" aria-hidden="true"><img src="assets/cover-closed-loop.jpg" alt="The closed-loop platform running in the lab" loading="lazy"></a>
+  <div>
+    <h3><a href="projects/closed-loop-platform.html">EEG-modulated neurostimulation platform</a></h3>
+    <p class="org">Movement Neuroscience Lab, Northeastern, summer 2026</p>
+    <p class="d">Real-time platform pairing stimulation, a force-tracking task and live EEG. Five C++ modules with EEG-driven closed-loop amplitude control, plus a GUI for building experiments without code.</p>
+    <p class="skills">Real-time C++, RTXI, closed-loop control, EEG processing, PyQt5</p>
+    <p class="links"><a href="projects/closed-loop-platform.html">Read the write-up</a><a href="https://github.com/PranavaKP30/stim-task-eeg" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</article>
+  </div>
+  <p class="all"><a href="projects.html">See all six projects</a></p>
+</section>
 </main>
 <footer class="site">
   <div class="wrap">
-    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan</div>
     <div>
       <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
       <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
@@ -99,5 +147,26 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.theme'), r = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label() {
+    var d = cur() === 'dark';
+    b.textContent = d ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (d ? 'light' : 'dark') + ' mode');
+  }
+  b.hidden = false; label();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', label);
+})();
+</script>
 </body>
 </html>
