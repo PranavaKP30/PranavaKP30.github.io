@@ -206,3 +206,33 @@ footer.site a:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .cards:has(> .card:nth-child(4):last-child) { grid-template-columns: 1fr; }
 }
+
+/* project cards (Work + Home) */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
+.filters button {
+  font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted);
+}
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.filters .count { opacity: .7; margin-left: 4px; font-size: 13px; }
+.work-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.work-grid .card { transition: border-color .15s, transform .15s; }
+.work-grid .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.work-grid .thumb { display: block; aspect-ratio: 16/9; overflow: hidden; }
+.work-grid .thumb img, .work-grid .thumb svg { width: 100%; height: 100%; object-fit: cover; }
+.work-grid .thumb svg.cover { background: var(--accent-soft); }
+.work-grid .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.work-grid h3 { font-size: 19px; }
+.work-grid h3 a { color: var(--ink); }
+.work-grid .cmeta { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; border: 1px solid var(--line); }
+.badge.ongoing { color: #1f7a4d; border-color: #9fd5b8; background: #eaf7f0; }
+.badge.done { color: var(--muted); }
+@media (prefers-color-scheme: dark) { .badge.ongoing { color: #8fe0b5; border-color: #2f6b4d; background: #15261d; } }
+.work-grid .tags { margin: 0 0 14px; }
+.work-grid .links { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.work-grid .gh { font-size: 14px; color: var(--muted); }
+.work-grid .card[hidden] { display: none; }
+.see-all { margin-top: 26px; }

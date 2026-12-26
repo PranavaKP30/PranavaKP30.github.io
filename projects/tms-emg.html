@@ -28,8 +28,8 @@
       <ul>
 <li><a href="../index.html">Home</a></li>
 <li><a href="../about.html">About</a></li>
-<li><a href="../projects.html" aria-current="page">Projects</a></li>
-<li><a href="../goals.html">Career Goals</a></li>
+<li><a href="../projects.html" aria-current="page">Work</a></li>
+<li><a href="../goals.html">Coursework</a></li>
 <li><a href="../resume.html">Resume</a></li>
 <li><a href="../contact.html">Contact</a></li>
       </ul>
@@ -43,7 +43,16 @@
     <span class="eyebrow">Movement Neuroscience Lab &middot; Northeastern University</span>
     <h1>Real-Time TMS-EMG Acquisition &amp; Control System</h1>
     <p class="meta">Research Intern &middot; April to May 2026 &middot; Real-time C++, device drivers, serial and TCP protocols</p>
-    <p class="lead">Two real-time C++ modules for RTXI on Xenomai Linux that replaced a non-real-time setup with programmatic TMS control and multichannel EMG acquisition for live human motor-evoked potential (MEP) experiments.</p>
+    <p class="lead">I wrote two real-time C++ modules for RTXI on Xenomai Linux that let the lab control a TMS stimulator and stream wireless EMG from inside the same real-time loop, for motor-evoked potential (MEP) experiments on human participants.</p>
+
+    <h3>At a glance</h3>
+    <ul>
+      <li><b>Role:</b> Research Intern, Movement Neuroscience Lab (April&ndash;May 2026)</li>
+      <li><b>Tools:</b> C++, RTXI, Xenomai Linux, Qt, POSIX serial, TCP sockets, pthreads</li>
+      <li><b>Devices:</b> Magstim BiStim&sup2; paired-pulse TMS stimulator, Delsys Trigno 16-channel wireless EMG</li>
+      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30/mep-modules" target="_blank" rel="noopener">github.com/PranavaKP30/mep-modules</a></li>
+      <li><b>Status:</b> complete; used in live MEP experiments, and the base for the later closed-loop neurostimulation platform</li>
+    </ul>
 
     <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0">
       <figure style="margin:0"><div class="frame" style="padding:8px"><img src="../assets/bistim-device.jpeg" alt="Magstim BiStim2 TMS stimulator" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px" onerror="hideImg(this)"></div><figcaption>Magstim BiStim&sup2; TMS stimulator.</figcaption></figure>
@@ -51,34 +60,46 @@
     </div>
 
     <h2>The Problem</h2>
-    <p>MEP experiments pair a TMS pulse to the motor cortex with a recording of the muscle's response, so stimulation and recording have to line up precisely. The lab's previous setup wasn't real-time: TMS couldn't be controlled reliably from code, and EMG data couldn't be streamed into the experiment without lag. That made precise, repeatable experiments difficult and ruled out anything closed-loop.</p>
+    <p>An MEP experiment fires a TMS pulse over the motor cortex and records the muscle's response, so the stimulation and the recording have to line up. The lab controlled the BiStim&sup2; through a set of MATLAB scripts and had no way to bring the Trigno EMG data into its real-time system. Neither device could be driven from inside RTXI, so experiments couldn't respond to the signal as it came in, and closed-loop work wasn't possible.</p>
+    <p><b>The goal:</b> give RTXI direct control of the stimulator and a live EMG feed, without anything slowing down the real-time loop.</p>
 
-    <h2>The Solution</h2>
-    <p>I built two separate RTXI modules, one for each device, so they could be developed, tested, and reused independently.</p>
+    <h2>My Approach</h2>
+    <ul>
+      <li><b>One module per device,</b> so each could be built, tested and reused on its own.</li>
+      <li><b>Nothing slow in the real-time loop.</b> Serial waits and network I/O happen outside it or at a controlled rate. The loop itself only does quick, predictable work.</li>
+      <li><b>Safe by default.</b> Power and interval inputs are clamped to the device's valid ranges, both power levels are set to 0 on startup, and remote control is released when the module pauses.</li>
+    </ul>
+
+    <h2>What I Built</h2>
 
     <figure><div class="frame"><img src="../assets/tms-emg-gui.jpeg" alt="BiStimComm and TrignoStream module GUIs in RTXI" loading="lazy" onerror="hideImg(this)"></div><figcaption>The BiStimComm and TrignoStream modules running in RTXI.</figcaption></figure>
 
-    <h3>1. BiStimComm: TMS control driver</h3>
-    <p>A serial communication driver for the Magstim BiStim&sup2; paired-pulse TMS stimulator.</p>
+    <h3>1. BiStimComm: TMS control</h3>
+    <p>A serial driver for the Magstim BiStim&sup2;, based on the device's command protocol and the lab's existing MATLAB command set.</p>
     <ul>
-      <li><b>State-machine architecture:</b> each command moves through defined states, so the driver always knows what the device is doing and never sends a command out of order.</li>
-      <li><b>Checksummed protocol:</b> every command packet is built with a checksum, and the device's response is verified before the next command goes out.</li>
-      <li><b>Hardware validation:</b> I tested the driver on the bench with loopback testing to confirm timing and reliability before it ever connected to the stimulator.</li>
+      <li><b>Full command set:</b> arm, disarm, trigger a pulse, set power A and B (0&ndash;100%), set the inter-pulse interval (0&ndash;999 ms), and read back the current settings, plus a raw-hex fallback for anything else. A Qt panel lets you choose the command and enter the value.</li>
+      <li><b>Packet encoding:</b> values are sent as ASCII digits with an inverted checksum byte, which is what the device expects.</li>
+      <li><b>Response decoding:</b> checks that the device acknowledged the right command, catches invalid-data and conflicting-state errors, and decodes the status byte (armed, ready, coil present, errors).</li>
+      <li><b>Keep-alive:</b> the BiStim&sup2; drops out of remote mode if it doesn't hear from the host about once a second, so the module re-sends the enable command at a configurable rate (2 Hz by default).</li>
+      <li><b>Lifecycle handling:</b> uses RTXI's INIT, EXEC, MODIFY and PAUSE states to open and reconnect the serial port, apply settings changes, and release control cleanly.</li>
+      <li><b>Bench validation:</b> I tested the driver with loopback testing on the bench before connecting it to the stimulator.</li>
     </ul>
-    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 195" role="img" aria-label="BiStim serial driver architecture" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="130" height="62" rx="8"/><text x="85.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">RTXI trigger</text><text class="small" x="85.0" y="73.0" text-anchor="middle">real-time event</text><line class="line" x1="150" y1="61" x2="167" y2="61" marker-end="url(#ahb)"/><rect class="hl" x="167" y="30" width="130" height="62" rx="8"/><text x="232.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">State machine</text><text class="small" x="232.0" y="73.0" text-anchor="middle">command sequencing</text><line class="line" x1="297" y1="61" x2="314" y2="61" marker-end="url(#ahb)"/><rect class="hl" x="314" y="30" width="130" height="62" rx="8"/><text x="379.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Packet builder</text><text class="small" x="379.0" y="73.0" text-anchor="middle">checksummed</text><line class="line" x1="444" y1="61" x2="461" y2="61" marker-end="url(#ahb)"/><rect class="box" x="461" y="30" width="130" height="62" rx="8"/><text x="526.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Serial port</text><text class="small" x="526.0" y="73.0" text-anchor="middle">host to device</text><line class="line" x1="591" y1="61" x2="608" y2="61" marker-end="url(#ahb)"/><rect class="box" x="608" y="30" width="130" height="62" rx="8"/><text x="673.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Magstim BiStim²</text><text class="small" x="673.0" y="73.0" text-anchor="middle">paired-pulse TMS</text><path class="line" d="M673 92 L673 124 L232 124 L232 92" marker-end="url(#ahb)"/><text class="small" x="300" y="142">device response + checksum verified before the next command</text><text class="small" x="20" y="180">Validated on the bench with loopback testing before connecting to the TMS device.</text></svg></div><figcaption>BiStimComm command and response path.</figcaption></figure>
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 195" role="img" aria-label="BiStim serial driver architecture" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="130" height="62" rx="8"/><text x="85.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">RTXI trigger</text><text class="small" x="85.0" y="73.0" text-anchor="middle">real-time event</text><line class="line" x1="150" y1="61" x2="167" y2="61" marker-end="url(#ahb)"/><rect class="hl" x="167" y="30" width="130" height="62" rx="8"/><text x="232.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">State machine</text><text class="small" x="232.0" y="73.0" text-anchor="middle">command sequencing</text><line class="line" x1="297" y1="61" x2="314" y2="61" marker-end="url(#ahb)"/><rect class="hl" x="314" y="30" width="130" height="62" rx="8"/><text x="379.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Packet builder</text><text class="small" x="379.0" y="73.0" text-anchor="middle">checksummed</text><line class="line" x1="444" y1="61" x2="461" y2="61" marker-end="url(#ahb)"/><rect class="box" x="461" y="30" width="130" height="62" rx="8"/><text x="526.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Serial port</text><text class="small" x="526.0" y="73.0" text-anchor="middle">host to device</text><line class="line" x1="591" y1="61" x2="608" y2="61" marker-end="url(#ahb)"/><rect class="box" x="608" y="30" width="130" height="62" rx="8"/><text x="673.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Magstim BiStim²</text><text class="small" x="673.0" y="73.0" text-anchor="middle">paired-pulse TMS</text><path class="line" d="M673 92 L673 124 L232 124 L232 92" marker-end="url(#ahb)"/><text class="small" x="300" y="142">acknowledgment, errors and status decoded from the device response</text><text class="small" x="20" y="180">Validated on the bench with loopback testing before connecting to the TMS device.</text></svg></div><figcaption>BiStimComm command and response path.</figcaption></figure>
 
-    <h3>2. TrignoStream: EMG acquisition module</h3>
-    <p>A 16-channel acquisition module for the Delsys Trigno wireless EMG system.</p>
+    <h3>2. TrignoStream: EMG acquisition</h3>
+    <p>A 16-channel acquisition module for the Delsys Trigno.</p>
     <ul>
-      <li><b>Dual-socket TCP:</b> separate command and data connections to the Trigno base station.</li>
-      <li><b>Non-real-time listener thread:</b> all network I/O happens on its own thread, outside the real-time loop.</li>
-      <li><b>Wait-free handoff:</b> data passes to the real-time loop through a wait-free buffer, so the loop never stalls waiting on the network.</li>
+      <li><b>Two TCP connections:</b> one for commands (like START and STOP) and one for the data stream, matching how the Trigno base station is set up. Both are non-blocking.</li>
+      <li><b>Listener thread:</b> a separate thread receives the data stream and rebuilds complete 16-channel frames from the TCP bytes, however they arrive.</li>
+      <li><b>Lock-free handoff:</b> each finished frame goes into an array of atomic floats. The real-time loop reads the newest value for the selected sensor and never waits on the network.</li>
     </ul>
-    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 140" role="img" aria-label="Trigno EMG acquisition architecture" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="130" height="62" rx="8"/><text x="85.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Delsys Trigno</text><text class="small" x="85.0" y="73.0" text-anchor="middle">16-ch wireless EMG</text><line class="line" x1="150" y1="61" x2="167" y2="61" marker-end="url(#aht)"/><rect class="box" x="167" y="30" width="130" height="62" rx="8"/><text x="232.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Dual TCP sockets</text><text class="small" x="232.0" y="73.0" text-anchor="middle">command + data</text><line class="line" x1="297" y1="61" x2="314" y2="61" marker-end="url(#aht)"/><rect class="hl" x="314" y="30" width="130" height="62" rx="8"/><text x="379.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Listener thread</text><text class="small" x="379.0" y="73.0" text-anchor="middle">non-real-time</text><line class="line" x1="444" y1="61" x2="461" y2="61" marker-end="url(#aht)"/><rect class="hl" x="461" y="30" width="130" height="62" rx="8"/><text x="526.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Wait-free buffer</text><text class="small" x="526.0" y="73.0" text-anchor="middle">handoff to RT loop</text><line class="line" x1="591" y1="61" x2="608" y2="61" marker-end="url(#aht)"/><rect class="box" x="608" y="30" width="130" height="62" rx="8"/><text x="673.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">RTXI module</text><text class="small" x="673.0" y="73.0" text-anchor="middle">real-time output</text><text class="small" x="20" y="125">Network I/O runs outside the real-time loop, so the loop never blocks waiting on data.</text></svg></div><figcaption>TrignoStream data path from the EMG sensors into the real-time loop.</figcaption></figure>
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 140" role="img" aria-label="Trigno EMG acquisition architecture" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="130" height="62" rx="8"/><text x="85.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Delsys Trigno</text><text class="small" x="85.0" y="73.0" text-anchor="middle">16-ch wireless EMG</text><line class="line" x1="150" y1="61" x2="167" y2="61" marker-end="url(#aht)"/><rect class="box" x="167" y="30" width="130" height="62" rx="8"/><text x="232.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Dual TCP sockets</text><text class="small" x="232.0" y="73.0" text-anchor="middle">command + data</text><line class="line" x1="297" y1="61" x2="314" y2="61" marker-end="url(#aht)"/><rect class="hl" x="314" y="30" width="130" height="62" rx="8"/><text x="379.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Listener thread</text><text class="small" x="379.0" y="73.0" text-anchor="middle">non-real-time</text><line class="line" x1="444" y1="61" x2="461" y2="61" marker-end="url(#aht)"/><rect class="hl" x="461" y="30" width="130" height="62" rx="8"/><text x="526.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Lock-free handoff</text><text class="small" x="526.0" y="73.0" text-anchor="middle">atomic latest frame</text><line class="line" x1="591" y1="61" x2="608" y2="61" marker-end="url(#aht)"/><rect class="box" x="608" y="30" width="130" height="62" rx="8"/><text x="673.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">RTXI module</text><text class="small" x="673.0" y="73.0" text-anchor="middle">real-time output</text><text class="small" x="20" y="125">Network I/O runs outside the real-time loop, so the loop never blocks waiting on data.</text></svg></div><figcaption>TrignoStream data path from the EMG sensors into the real-time loop.</figcaption></figure>
 
-    <h2>Impact</h2>
-    <p>Both modules run in the lab's real-time setup, so researchers can fire TMS directly from code and stream 16 channels of EMG into the same pipeline without lag during live experiments. The TMS control is closed-loop-ready, which made it possible to build on later. These modules became the foundation for the EEG-modulated neurostimulation platform I built that summer.</p>
-    <p>The biggest lesson from this project was to keep anything slow or unpredictable, like network I/O, completely out of the real-time loop, and to validate hardware communication on the bench before trusting it in an experiment.</p>
+    <h2>Outcome</h2>
+    <p>Both modules ran in the lab's real-time setup during MEP experiments with participants. RTXI could control the stimulator directly and read live EMG in the same real-time loop, and that was the base for the EEG-modulated closed-loop neurostimulation platform I built later that summer.</p>
+
+    <h2>What I Learned</h2>
+    <p>Keep anything slow or unpredictable, like network I/O and serial waits, out of the real-time loop, and build in safe defaults from the start when the hardware is used on people.</p>
   </div>
 </section>
 

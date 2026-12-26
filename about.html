@@ -20,8 +20,8 @@
       <ul>
 <li><a href="index.html">Home</a></li>
 <li><a href="about.html" aria-current="page">About</a></li>
-<li><a href="projects.html">Projects</a></li>
-<li><a href="goals.html">Career Goals</a></li>
+<li><a href="projects.html">Work</a></li>
+<li><a href="goals.html">Coursework</a></li>
 <li><a href="resume.html">Resume</a></li>
 <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -34,21 +34,22 @@
   <div class="wrap prose">
     <span class="eyebrow">About me</span>
     <h1>Hi, I'm Pranav.</h1>
-    <p class="lead">I'm an Electrical Engineering student at Georgia Tech, concentrating in Circuit Technology and Bioengineering. I'm from Franklin, Massachusetts, and expect to graduate in December 2028.</p>
+    <p class="lead">I'm an Electrical Engineering student at Georgia Tech, concentrating in Circuit Technology and Signal and Information Processing. I'm from the Greater Boston area and expect to graduate in December 2028.</p>
 
-    <p>What drew me to EE is that you can work at every level, from code all the way down to transistors. Firmware runs on a microcontroller, that microcontroller sits on a PCB, and the chip itself is analog and digital circuits built out of transistors. I've mostly worked on boards and firmware so far, but I want to learn the rest too, like Verilog, FPGAs, ASICs, and analog and digital IC design.</p>
+    <p>What drew me to EE is that you can work at every level, from code all the way down to transistors. Firmware runs on a microcontroller, that microcontroller sits on a PCB, and the chip itself is analog and digital circuits built out of transistors. I started out on boards and firmware, and found that the part I enjoy most is designing how the hardware should work: the architecture and the logic. That's pulled me toward digital design: RTL in Verilog, FPGAs, and eventually digital IC design.</p>
 
-    <p>Most of my experience so far has been in research. I'm the hardware engineer on a wearable system at Georgia Tech's Neuroloops Lab, and I've built real-time firmware and device drivers for human experiments at Northeastern's Movement Neuroscience Lab. Because these systems are used on real people, I've learned to think about safety and reliability while I'm designing, instead of after.</p>
+    <p>Most of my experience so far has been in research. I'm the hardware engineer on a wearable system at Georgia Tech's Neuroloops Lab, where I designed the EEG/EMG acquisition and stimulation boards. At Northeastern's Movement Neuroscience Lab, I built real-time firmware and device drivers for human experiments. Because these systems are used on real people, I've learned to think about safety and reliability while I'm designing, instead of after.</p>
 
     <figure><div class="frame"><img src="assets/lab-photo.jpeg" alt="Pranav at his workstation in the Movement Neuroscience Lab" loading="lazy" onerror="this.closest('figure').remove()"></div><figcaption>At Northeastern's Movement Neuroscience Lab, with the closed-loop neurostimulation platform running.</figcaption></figure>
 
-    <p>The work I enjoy most is when analog circuits, digital logic, and firmware all have to work together on one system. That's usually where things break, and figuring out why is what keeps me interested. I want to keep doing that kind of work, whether it's in medical devices, wearables, or any other hardware product.</p>
+    <p>Lately I've been going deeper into digital hardware. I designed a single-cycle RISC-V (RV32I) CPU from scratch in Verilog and verified it in simulation, from unit tests on each module up to running a compiled C program on it. Next, I'm working on an FPGA-based neuromorphic processor at Neuroloops that uses EEG/EMG signals in a closed loop. Long term, I want to work in FPGA and digital IC design.</p>
 
     <h2>Skills</h2>
     <ul>
+      <li><b>Digital design:</b> Verilog, RTL design, RISC-V, computer architecture, simulation and verification (Icarus Verilog, Verilator, GTKWave)</li>
       <li><b>Hardware design:</b> schematics, PCB and flex PCB layout, analog front ends, power electronics</li>
-      <li><b>Embedded and software:</b> C++, Python, ESP32, real-time Linux, SPI/I2C/UART</li>
-      <li><b>Lab and test:</b> oscilloscopes, multimeters, board bring-up and debugging, hardware validation</li>
+      <li><b>Embedded and software:</b> C, C++, Python, ESP32, real-time Linux, SPI/I2C/UART</li>
+      <li><b>Lab and test:</b> oscilloscopes, multimeters, debugging, hardware validation</li>
       <li><b>Systems:</b> biosignal acquisition, closed-loop control, real-time systems</li>
     </ul>
 

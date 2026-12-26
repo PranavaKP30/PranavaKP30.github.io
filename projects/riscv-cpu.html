@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Cycle RISC-V CPU (RV32I) | Pranava Karthekeyan Ponvinayagan</title>
+<meta name="description" content="A single-cycle RV32I RISC-V CPU designed from scratch in Verilog and verified from module testbenches up to compiled C.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>
+  function hideImg(img) {
+    var fig = img.closest('figure');
+    var pair = img.closest('.pair');
+    fig.remove();
+    if (pair && !pair.querySelector('figure')) pair.remove();
+  }
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <nav class="main" aria-label="Main">
+      <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
+      <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
+      <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../about.html">About</a></li>
+<li><a href="../projects.html" aria-current="page">Work</a></li>
+<li><a href="../goals.html">Coursework</a></li>
+<li><a href="../resume.html">Resume</a></li>
+<li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section>
+  <div class="wrap prose">
+    <span class="eyebrow">Personal Project</span>
+    <h1>Single-Cycle RISC-V CPU (RV32I)</h1>
+    <p class="meta">Personal project &middot; December 2026 &middot; Verilog, RTL design, verification</p>
+    <p class="lead">I designed a single-cycle RISC-V CPU from scratch in Verilog that runs all 37 RV32I user-level instructions, then verified it at three levels: a testbench for every module, a self-checking program that runs every instruction on the full CPU, and a C program compiled with the RISC-V GCC toolchain.</p>
+
+    <h3>At a glance</h3>
+    <ul>
+      <li><b>Role:</b> Personal project (December 2026)</li>
+      <li><b>Tools:</b> Verilog, Icarus Verilog, Verilator (lint), GTKWave, RISC-V GNU toolchain</li>
+      <li><b>Design:</b> single-cycle RV32I core, 37 instructions, separate instruction and data memories, lint-clean under Verilator <code>-Wall</code></li>
+      <li><b>Verification:</b> 11 module testbenches (117 checks), a 37-check full-instruction test, and compiled C running on the CPU</li>
+      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30/riscv-fpga" target="_blank" rel="noopener">github.com/PranavaKP30/riscv-fpga</a></li>
+      <li><b>Status:</b> designed and verified in simulation; pipelining and FPGA are next</li>
+    </ul>
+
+    <figure><div class="frame"><img src="../assets/riscv-datapath.png" alt="Datapath diagram of the single-cycle RV32I CPU" loading="lazy" onerror="hideImg(this)"></div><figcaption>The datapath: PC and next-PC logic, instruction memory and decoder on top; register file, ALU, data memory and writeback below.</figcaption></figure>
+
+    <h2>The Problem</h2>
+    <p>Most of my hardware experience was at the board level, but the work I want to do is designing digital logic: processors, accelerators, and eventually a neuromorphic processor on an FPGA. Reading about a CPU isn't the same as building one, so I wanted to design a real one myself, block by block, and prove it works the way an industry team would, with tests at every level.</p>
+    <p><b>The goal:</b> a working RV32I CPU written from scratch, verified well enough that it can run code produced by a real compiler.</p>
+
+    <h2>My Approach</h2>
+    <ul>
+      <li><b>Design before code.</b> I drew the datapath and wrote out the control signals for every instruction type first, then turned each block into its own Verilog module.</li>
+      <li><b>One module per block.</b> Even the ALU is built up from smaller pieces, down to a ripple-carry adder made of 1-bit full adders, so every part can be tested on its own.</li>
+      <li><b>Verify from the bottom up.</b> Test each module alone, then the full CPU on every instruction, then a compiled program, so a bug shows up at the lowest level where it can happen.</li>
+    </ul>
+
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 172" role="img" aria-label="Three levels of verification" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="220" height="70" rx="8"/><text x="130.0" y="59.0" text-anchor="middle" font-size="14" font-weight="600">1. Module testbenches</text><text class="small" x="130.0" y="77.0" text-anchor="middle">11 testbenches, 117 checks</text><line class="line" x1="240" y1="65" x2="270" y2="65" marker-end="url(#ahr)"/><rect class="hl" x="270" y="30" width="220" height="70" rx="8"/><text x="380.0" y="59.0" text-anchor="middle" font-size="14" font-weight="600">2. Full instruction test</text><text class="small" x="380.0" y="77.0" text-anchor="middle">all 37 instructions, 37 checks</text><line class="line" x1="490" y1="65" x2="520" y2="65" marker-end="url(#ahr)"/><rect class="hl" x="520" y="30" width="220" height="70" rx="8"/><text x="630.0" y="59.0" text-anchor="middle" font-size="14" font-weight="600">3. Compiled C</text><text class="small" x="630.0" y="77.0" text-anchor="middle">Fibonacci via RISC-V GCC</text><text class="small" x="130" y="125" text-anchor="middle">each block on its own</text><text class="small" x="380" y="125" text-anchor="middle">the whole CPU, self-checking</text><text class="small" x="630" y="125" text-anchor="middle">real compiler output</text><text class="small" x="20" y="158">Expected values for the full test come from an independent instruction-level reference model.</text></svg></div><figcaption>Three levels of verification, from individual modules up to compiled C.</figcaption></figure>
+
+    <h2>What I Built</h2>
+
+    <h3>1. The CPU</h3>
+    <p>Every instruction finishes in one clock cycle: fetch, decode, read registers, execute, access memory, write back, and pick the next PC.</p>
+    <ul>
+      <li><b>Program counter and next-PC logic:</b> the next PC is PC+4, PC+immediate (branches and <code>jal</code>), or the ALU result with bit 0 cleared (<code>jalr</code>), chosen from the decoder's jump and branch signals and the branch result.</li>
+      <li><b>Decoder:</b> one case per opcode (9 in total) sets all ten control signals: ALU operation, ALU input selects, immediate type, register write, memory write, writeback source, and the branch and jump flags. The ALU operation is <code>{funct7[5], funct3}</code>, with bit 30 only counted for I-type shifts so an immediate can't turn into a subtract.</li>
+      <li><b>Register file:</b> 32 &times; 32-bit registers with two combinational read ports and one clocked write port, with writes to x0 ignored.</li>
+      <li><b>Immediate generator:</b> builds the sign-extended I, S, B, U and J immediates.</li>
+      <li><b>ALU:</b> add and subtract (two's complement, with subtraction as a + ~b + 1), shifts including arithmetic right shift, signed and unsigned set-less-than, and AND/OR/XOR. The A input can take the PC (for <code>auipc</code>) and the B input can take the immediate.</li>
+      <li><b>Branch logic:</b> evaluates all six branch conditions, signed and unsigned.</li>
+      <li><b>Memory:</b> 4 KB instruction memory loaded from a hex file and 4 KB byte-addressed data memory with per-byte write enables. A store unit positions bytes and halfwords and sets the write enables, and a load extender picks out the right byte or halfword and sign- or zero-extends it.</li>
+      <li><b>Writeback:</b> a 4-input mux chooses the ALU result, load data, PC+4 (for jumps) or the immediate (for <code>lui</code>).</li>
+    </ul>
+
+    <h3>2. Module testbenches</h3>
+    <p>Each of the 11 testbenches is self-checking: it compares every output against an expected value with <code>!==</code> so X and Z values are caught, prints PASS or FAIL, and reports a total. They focus on the cases that break designs: negative results, signed vs. unsigned compares, arithmetic vs. logical shifts, sign extension, byte and halfword positions, writes to x0, and jump priority.</p>
+
+    <h3>3. Full instruction test</h3>
+    <p>A 74-instruction assembly program runs every RV32I instruction on the full CPU and checks all 31 registers, x0, and 5 memory words afterwards.</p>
+    <ul>
+      <li>Values like 5 and &minus;3 are chosen so signed and unsigned results differ.</li>
+      <li>Stores write bytes and halfwords at different offsets, and loads read them back to check sign extension.</li>
+      <li>All six branches are tested both taken and not taken. Any wrong decision adds one to an error register, which has to end at zero.</li>
+      <li>A <code>jal</code>/<code>jalr</code> function call only reaches its final store if the return works.</li>
+    </ul>
+
+    <h3>4. Compiled C</h3>
+    <p>A Fibonacci program in C, compiled with <code>riscv64-unknown-elf-gcc</code> for plain RV32I with no standard library, runs on the CPU and writes the first 12 numbers to memory.</p>
+    <ul>
+      <li>A three-instruction startup file sets the stack pointer, calls <code>main</code>, and loops when it returns.</li>
+      <li>A linker script places the code at address 0, and a build script turns the output into the hex file the instruction memory loads.</li>
+      <li>Because the memories are separate, the program uses only local variables and writes its results through a <code>volatile</code> pointer into data memory.</li>
+      <li>The testbench waits for the halt loop, then checks all 12 values and that <code>main</code> returned 0. It finishes in 80 cycles.</li>
+    </ul>
+
+    <h2>Outcome</h2>
+    <p>The CPU passes every module testbench, all 37 checks of the full instruction test, and runs compiled C correctly in simulation. Getting compiler output to run first try was the real test: GCC chose its own instructions and register usage, and the CPU handled all of it.</p>
+
+    <h2>What I Learned</h2>
+    <p>Working one module at a time pays off. Bugs that would have been hard to trace on the full CPU, like a carry that canceled itself in the full adder and a subtract that never inverted its second operand, were easy to find in a single small module. Writing the full-instruction test also made me think through details like sign extension, alignment, and why the ALU control has to ignore bit 30 for most immediates.</p>
+
+    <h2>What's Next</h2>
+    <p>The single-cycle core is the first stage. The pieces still to be built:</p>
+    <ol>
+      <li><b>Pipelined core:</b> split the datapath into five stages (fetch, decode, execute, memory, writeback), with forwarding for data hazards, a stall for load-use hazards, and flushes on taken branches and jumps. The same tests and programs carry over, so any new bug is easy to spot.</li>
+      <li><b>FPGA:</b> synthesize the design, meet timing, and run it on a real board instead of in simulation.</li>
+      <li><b>More verification:</b> run the official <code>riscv-tests</code> suite and more compiled C programs.</li>
+      <li><b>Toward a neuromorphic processor:</b> use what I learn here for the FPGA-based neuromorphic processor I'm building next for the Neuroloops wearable.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>
+      <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
+      <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PranavaKP30" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

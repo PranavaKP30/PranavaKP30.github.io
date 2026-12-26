@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOOP-IT Closed-Loop Stimulation Interface | Pranava Karthekeyan Ponvinayagan</title>
+<meta name="description" content="An RTXI interface for full control of the neuroConn LOOP-IT closed-loop stimulator, at Northeastern's Movement Neuroscience Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>
+  function hideImg(img) {
+    var fig = img.closest('figure');
+    var pair = img.closest('.pair');
+    fig.remove();
+    if (pair && !pair.querySelector('figure')) pair.remove();
+  }
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Pranava Karthekeyan Ponvinayagan<span>.</span></a>
+    <nav class="main" aria-label="Main">
+      <input type="checkbox" id="navtoggle" aria-label="Toggle menu">
+      <label for="navtoggle" class="burger" aria-hidden="true">&#9776;</label>
+      <ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../about.html">About</a></li>
+<li><a href="../projects.html" aria-current="page">Work</a></li>
+<li><a href="../goals.html">Coursework</a></li>
+<li><a href="../resume.html">Resume</a></li>
+<li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section>
+  <div class="wrap prose">
+    <span class="eyebrow">Movement Neuroscience Lab &middot; Northeastern University</span>
+    <h1>LOOP-IT Closed-Loop Stimulation Interface</h1>
+    <p class="meta">Visiting Researcher &middot; June to August 2026 &middot; Closed-loop control, device interfaces, real-time C++</p>
+    <p class="lead">I built an interface that gives full control of the neuroConn LOOP-IT, a closed-loop stimulator with EXG inputs and tES and FES outputs. From RTXI, it uploads custom programs that run on the device, sets their parameters, starts and stops experiments, and streams the device's internal signals back in real time. The goal was a platform where any type of closed-loop stimulation can be paired with EXG recording. The first program I wrote for it delivers tACS locked to the phase of each participant's alpha rhythm.</p>
+
+    <h3>At a glance</h3>
+    <ul>
+      <li><b>Role:</b> Visiting Researcher, Movement Neuroscience Lab (June&ndash;August 2026)</li>
+      <li><b>Tools:</b> C++, RTXI, Qt, TCP sockets, JSON, Lab Streaming Layer (LSL), the LOOP-IT's low-level driver language</li>
+      <li><b>Device:</b> neuroConn LOOP-IT (8 EXG inputs, 2 tES and 2 FES outputs, real-time loop on the device)</li>
+      <li><b>GitHub:</b> <a href="https://github.com/PranavaKP30/loopIt-interface" target="_blank" rel="noopener">github.com/PranavaKP30/loopIt-interface</a></li>
+      <li><b>Status:</b> interface tested on the bench with the device; the tACS program is ready to run once the device's firmware is updated</li>
+    </ul>
+
+    <figure><div class="frame"><img src="../assets/loopit-device.jpg" alt="The neuroConn LOOP-IT closed-loop stimulator on the bench" loading="lazy" onerror="hideImg(this)"></div><figcaption>The neuroConn LOOP-IT on the bench during testing.</figcaption></figure>
+
+    <h2>The Problem</h2>
+    <p>The LOOP-IT can run closed-loop logic directly on the device, but each experiment needs a program written in its own low-level, assembly-like language, and the lab had no way to drive it from RTXI. Every new pairing of signal and stimulation meant working with the device separately from the rest of the setup.</p>
+    <p><b>The goal:</b> one interface to fully control the device from RTXI, plus a program structure flexible enough to pair any EXG input with any closed-loop tES or FES stimulation.</p>
+
+    <h2>My Approach</h2>
+    <ul>
+      <li><b>Keep the timing-critical loop on the device.</b> Signal processing and stimulation decisions run in the LOOP-IT's real-time loop, so network delays never affect when stimulation fires. RTXI handles setup, control and monitoring.</li>
+      <li><b>A modular program structure.</b> Each program is split into an input module (which EXG signal and how it's prepared), a compute module (what's calculated from it) and an output module (which stimulation, and when). A new experiment swaps one module instead of starting over.</li>
+      <li><b>Bound every parameter.</b> Each setting has a unit and a valid range defined in the program, and internal state is read-only from outside.</li>
+    </ul>
+
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="LOOP-IT interface system overview" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="hl" x="20" y="30" width="170" height="62" rx="8"/><text x="105.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">RTXI interface</text><text class="small" x="105.0" y="73.0" text-anchor="middle">query, set params, deploy</text><line class="line" x1="190" y1="61" x2="300" y2="61" marker-end="url(#ahl1)"/><text class="small" x="245" y="52" text-anchor="middle">JSON / TCP</text><rect class="hl" x="300" y="30" width="170" height="180" rx="8"/><text x="385" y="105" text-anchor="middle" font-size="14" font-weight="600">neuroConn LOOP-IT</text><text class="small" x="385" y="125" text-anchor="middle">custom program in the</text><text class="small" x="385" y="141" text-anchor="middle">on-device real-time loop</text><line class="line" x1="470" y1="61" x2="560" y2="61" marker-end="url(#ahl1)"/><rect class="box" x="560" y="30" width="180" height="62" rx="8"/><text x="650.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">tES / FES outputs</text><text class="small" x="650.0" y="73.0" text-anchor="middle">stimulation</text><rect class="box" x="560" y="150" width="180" height="62" rx="8"/><text x="650.0" y="175.0" text-anchor="middle" font-size="14" font-weight="600">EXG inputs</text><text class="small" x="650.0" y="193.0" text-anchor="middle">up to 8 channels</text><line class="line" x1="560" y1="181" x2="470" y2="181" marker-end="url(#ahl1)"/><line class="line" x1="300" y1="181" x2="190" y2="181" marker-end="url(#ahl1)"/><text class="small" x="245" y="172" text-anchor="middle">LSL stream</text><rect class="box" x="20" y="150" width="170" height="62" rx="8"/><text x="105.0" y="175.0" text-anchor="middle" font-size="14" font-weight="600">Listener thread</text><text class="small" x="105.0" y="193.0" text-anchor="middle">newest values to RTXI</text><text class="small" x="20" y="240" text-anchor="start">Timing-critical logic runs on the device. RTXI handles control and monitoring.</text></svg></div><figcaption>System overview: RTXI controls the LOOP-IT over TCP, and the device streams its signals back over LSL.</figcaption></figure>
+
+    <h2>What I Built</h2>
+
+    <h3>1. The RTXI interface</h3>
+    <p>An RTXI module with a Qt panel that controls the LOOP-IT over the network.</p>
+    <ul>
+      <li><b>Three modes:</b> <i>Query</i> reads the device's configuration. <i>Parameterization</i> sets general, input, compute and output parameters from forms. <i>Driver deployment</i> uploads a program file and starts or ends the experiment.</li>
+      <li><b>JSON over TCP:</b> every command is built as a JSON message for the LOOP-IT's control port, and the reply is read until it forms valid JSON.</li>
+      <li><b>Live monitoring:</b> a listener thread pulls the device's LSL output stream and passes the newest values to the real-time loop through atomics, with up to 10 output channels.</li>
+    </ul>
+
+    <h3>2. The program structure</h3>
+    <p>Every program shares the same core: an enable flag, the real-time step size, a trial counter and trial states, a randomized inter-trial interval, a trial limit, and a status flag. Input, compute and output modules plug into that core, each with its own parameters.</p>
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="Modular program structure with the tACS example" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="20" width="720" height="44" rx="8"/><text x="380" y="40" text-anchor="middle" font-size="14" font-weight="600">Shared program core</text><text class="small" x="380" y="56" text-anchor="middle">enable, real-time step, trial states, inter-trial interval, trial limit, status</text><rect class="hl" x="20" y="95" width="220" height="62" rx="8"/><text x="130.0" y="120.0" text-anchor="middle" font-size="14" font-weight="600">Input module</text><text class="small" x="130.0" y="138.0" text-anchor="middle">which EXG signal, how it's prepared</text><line class="line" x1="240" y1="126" x2="270" y2="126" marker-end="url(#ahl2)"/><rect class="hl" x="270" y="95" width="220" height="62" rx="8"/><text x="380.0" y="120.0" text-anchor="middle" font-size="14" font-weight="600">Compute module</text><text class="small" x="380.0" y="138.0" text-anchor="middle">what's calculated from it</text><line class="line" x1="490" y1="126" x2="520" y2="126" marker-end="url(#ahl2)"/><rect class="hl" x="520" y="95" width="220" height="62" rx="8"/><text x="630.0" y="120.0" text-anchor="middle" font-size="14" font-weight="600">Output module</text><text class="small" x="630.0" y="138.0" text-anchor="middle">which stimulation, and when</text><text class="small" x="130" y="180" text-anchor="middle">tACS example: bipolar EEG,</text><text class="small" x="130" y="196" text-anchor="middle">ring buffer, artifact blanking</text><text class="small" x="380" y="180" text-anchor="middle">individual alpha frequency,</text><text class="small" x="380" y="196" text-anchor="middle">FFT phase and power</text><text class="small" x="630" y="180" text-anchor="middle">tACS at alpha frequency,</text><text class="small" x="630" y="196" text-anchor="middle">fired inside a phase window</text><text class="small" x="20" y="224" text-anchor="start">A new experiment swaps one module instead of starting over.</text></svg></div><figcaption>The modular program structure, with the tACS program as the example.</figcaption></figure>
+
+    <h3>3. Example program: phase-locked tACS</h3>
+    <p>The first program pairs EEG with tACS timed to the phase of the participant's own alpha rhythm.</p>
+    <ul>
+      <li><b>Input:</b> a bipolar EEG channel is scaled and written into a 1000-sample ring buffer. Samples are blanked during and after stimulation, so the stimulation artifact doesn't get into the analysis.</li>
+      <li><b>Individual alpha frequency:</b> at the start, FFT magnitudes across five 1 Hz bins (8&ndash;12 Hz by default) are averaged over a set duration, and the strongest bin becomes the participant's alpha frequency.</li>
+      <li><b>Phase detection:</b> each analysis window, the FFT phase at that frequency is checked against a target phase window (for example 180&deg; &plusmn; 90&deg;), including wraparound at 360&deg;.</li>
+      <li><b>Stimulation:</b> tACS at the participant's alpha frequency, either in phase or anti-phase, with set amplitude (up to 5 mA), duration and fade-in/fade-out. It only fires when the phase is in the window and an external digital enable input is high.</li>
+      <li><b>Trial state machine:</b> idle (find the alpha frequency), pre-stim (wait for the phase), stimulating, post-stim (artifact blanking, then measure alpha power after stimulation and compare it with before), then a randomized inter-trial interval, repeating up to a set number of trials. Disabling the program resets everything and turns stimulation off.</li>
+    </ul>
+    <figure><div class="frame"><svg class="diagram" viewBox="0 0 760 185" role="img" aria-label="Phase-locked tACS trial state machine" xmlns="http://www.w3.org/2000/svg" style="color:var(--muted)"><defs><marker id="ahl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs><rect class="box" x="20" y="30" width="130" height="62" rx="8"/><text x="85.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Idle</text><text class="small" x="85.0" y="73.0" text-anchor="middle">find alpha freq.</text><line class="line" x1="150" y1="61" x2="167" y2="61" marker-end="url(#ahl3)"/><rect class="hl" x="167" y="30" width="130" height="62" rx="8"/><text x="232.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Pre-stim</text><text class="small" x="232.0" y="73.0" text-anchor="middle">wait for phase</text><line class="line" x1="297" y1="61" x2="314" y2="61" marker-end="url(#ahl3)"/><rect class="hl" x="314" y="30" width="130" height="62" rx="8"/><text x="379.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Stimulating</text><text class="small" x="379.0" y="73.0" text-anchor="middle">tACS on</text><line class="line" x1="444" y1="61" x2="461" y2="61" marker-end="url(#ahl3)"/><rect class="box" x="461" y="30" width="130" height="62" rx="8"/><text x="526.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Post-stim</text><text class="small" x="526.0" y="73.0" text-anchor="middle">measure alpha power</text><line class="line" x1="591" y1="61" x2="608" y2="61" marker-end="url(#ahl3)"/><rect class="box" x="608" y="30" width="130" height="62" rx="8"/><text x="673.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600">Inter-trial</text><text class="small" x="673.0" y="73.0" text-anchor="middle">random interval</text><path class="line" d="M673 92 L673 124 L232 124 L232 92" marker-end="url(#ahl3)"/><text class="small" x="300" y="142" text-anchor="start">repeat until the trial limit is reached</text><text class="small" x="20" y="170" text-anchor="start">Stimulation fires only when the phase is inside the target window and the external enable input is high.</text></svg></div><figcaption>The trial state machine for the phase-locked tACS program.</figcaption></figure>
+
+    <h2>Outcome</h2>
+    <p>I tested the interface on the bench with the device itself. The phase-locked tACS program is written but hasn't run on the device yet, because the LOOP-IT needs a firmware update first. With the interface and program structure in place, new closed-loop experiments pairing EXG with tES or FES come down to writing a new input, compute or output module.</p>
+
+    <h2>What I Learned</h2>
+    <p>When timing matters, run the loop where timing is guaranteed and use the host for control. Designing the program as swappable modules from the start is what lets one interface cover many kinds of experiments.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>&copy; 2026 Pranava Karthekeyan Ponvinayagan &middot; Electrical Engineering @ Georgia Tech</div>
+    <div>
+      <a href="mailto:pponvinayagan3@gatech.edu">Email</a>
+      <a href="https://www.linkedin.com/in/pranava-ponvinayagan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/PranavaKP30" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
